@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pp07-auditoria-predespacho.vercel.app/sitemap.xml

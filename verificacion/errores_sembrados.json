@@ -1,0 +1,1684 @@
+{
+ "semilla": 7,
+ "juegos": 150,
+ "total": 128,
+ "por_tipo": {
+  "peso": 16,
+  "descripcion": 12,
+  "moneda": 18,
+  "cantidad": 18,
+  "consignatario": 17,
+  "tmec_firma": 6,
+  "tmec_periodo": 7,
+  "bultos": 10,
+  "valor": 12,
+  "hs": 12
+ },
+ "juegos_con_error": 97,
+ "errores": [
+  {
+   "juego": "S002",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1590.2,
+   "despues": 1707.0,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S005",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "freno",
+   "despues": "ollas",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S011",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S011",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[2].cantidad",
+   "antes": 275,
+   "despues": 242,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S012",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Autopartes Bajío Norte S.A. de C.V. (demo)",
+   "despues": "Muebles Sierra Gorda S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S013",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Dana Whitfield (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S013",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-06-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S015",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 45,
+   "despues": 49,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S015",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "EUR",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S020",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Hoteles Bahía Azul S.R.L. (demo)",
+   "despues": "Suplidora Caribe Este S.R.L. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S021",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "silla",
+   "despues": "tubo",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S022",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 540,
+   "despues": 494,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S023",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 72864.0,
+   "despues": 76206.64,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S024",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 36,
+   "despues": 34,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S024",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 6468.12,
+   "despues": 6865.75,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S025",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 39863.72,
+   "despues": 43204.75,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S026",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "camiseta",
+   "despues": "loseta",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S026",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 21170.04,
+   "despues": 22001.8,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S027",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 19875.6,
+   "despues": 21334.9,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S029",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[0].hs",
+   "antes": "9401.69",
+   "despues": "8471.30",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S029",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 56,
+   "despues": 60,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S030",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 18583.88,
+   "despues": 19692.65,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S031",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 7016.8,
+   "despues": 7541.82,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S031",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 874.15,
+   "despues": 952.55,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S034",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[1].cantidad",
+   "antes": 31,
+   "despues": 27,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S034",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S036",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Distribuidora Valle de Anáhuac S.A. de C.V. (demo)",
+   "despues": "Autopartes Bajío Norte S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S037",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Muebles Sierra Gorda S.A. de C.V. (demo)",
+   "despues": "Textiles Río Bravo S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S039",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "7323.93",
+   "despues": "6109.10",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S039",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Lone Star Fixtures Inc. (demo)",
+   "despues": "Gulfline Kitchenware Co. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S040",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 22,
+   "despues": 17,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S041",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 825,
+   "despues": 904,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S041",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S042",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "6109.10",
+   "despues": "6907.21",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S043",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 2691.78,
+   "despues": 2851.65,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S045",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "8471.30",
+   "despues": "6907.21",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S046",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 11094.69,
+   "despues": 11922.48,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S049",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Tidewater Home Goods LLC (demo)",
+   "despues": "Lone Star Fixtures Inc. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S052",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-10-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S053",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S054",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[2].descripcion",
+   "antes": "tubo",
+   "despues": "silla",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S054",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S055",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1073.19,
+   "despues": 969.29,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S058",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[0].hs",
+   "antes": "9401.69",
+   "despues": "3917.23",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S059",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Tidewater Home Goods LLC (demo)",
+   "despues": "Lone Star Fixtures Inc. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S060",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 43,
+   "despues": 45,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S061",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 200,
+   "despues": 231,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S063",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 521.61,
+   "despues": 547.55,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S064",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 66,
+   "despues": 68,
+   "detectado": {
+    "limpio": true,
+    "escaneado": false
+   }
+  },
+  {
+   "juego": "S064",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1078.26,
+   "despues": 985.16,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S065",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Hoteles Bahía Azul S.R.L. (demo)",
+   "despues": "Ferretería Cibao Central S.R.L. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S065",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 114,
+   "despues": 106,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S067",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 57,
+   "despues": 53,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S067",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 10244.75,
+   "despues": 10909.14,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S068",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S070",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[1].cantidad",
+   "antes": 140,
+   "despues": 133,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S070",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "EUR",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S071",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Cerámica Altiplano S.A. de C.V. (demo)",
+   "despues": "Muebles Sierra Gorda S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S072",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S073",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 42,
+   "despues": 44,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S073",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Carlos Ibarra (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S076",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "8471.30",
+   "despues": "6907.21",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S077",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 2086.3,
+   "despues": 1858.84,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S078",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 250,
+   "despues": 226,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S079",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[1].cantidad",
+   "antes": 740,
+   "despues": 870,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S081",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S081",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[0].hs",
+   "antes": "6109.10",
+   "despues": "8471.30",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S082",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Comercializadora Puerto Alto S.A. de C.V. (demo)",
+   "despues": "Textiles Río Bravo S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S083",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 35,
+   "despues": 30,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S084",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[2].cantidad",
+   "antes": 575,
+   "despues": 508,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S087",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 6467.04,
+   "despues": 6979.85,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S087",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S089",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 1800,
+   "despues": 1947,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S089",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S090",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1255.49,
+   "despues": 1387.47,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S091",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Megan Ortiz (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S092",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Comercializadora Puerto Alto S.A. de C.V. (demo)",
+   "despues": "Textiles Río Bravo S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S095",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "EUR",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S096",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S096",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "tubo",
+   "despues": "ollas",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S097",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 61,
+   "despues": 60,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S098",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S099",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Magnolia Bay Traders LLC (demo)",
+   "despues": "Tidewater Home Goods LLC (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S100",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 78,
+   "despues": 82,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S102",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "mesa",
+   "despues": "tubo",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S103",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-05-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S104",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S106",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 816.91,
+   "despues": 886.13,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S107",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 108.97,
+   "despues": 117.65,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S108",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 669.49,
+   "despues": 700.79,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S108",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Tidewater Home Goods LLC (demo)",
+   "despues": "Magnolia Bay Traders LLC (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S111",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 2188.9,
+   "despues": 2032.13,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S112",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-09-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S112",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[0].hs",
+   "antes": "6907.21",
+   "despues": "9401.69",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S113",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Brisa Coastal Supply LLC (demo)",
+   "despues": "Magnolia Bay Traders LLC (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S114",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Megan Ortiz (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S114",
+   "tipo": "bultos",
+   "regla": "R03",
+   "doc": "bl",
+   "campo": "bultos",
+   "antes": 84,
+   "despues": 79,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S115",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "freno",
+   "despues": "silla",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S115",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "EUR",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S117",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-08-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S119",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1025.79,
+   "despues": 1102.82,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S122",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 115,
+   "despues": 102,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S122",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[0].descripcion",
+   "antes": "laptop",
+   "despues": "loseta",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S123",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 538.08,
+   "despues": 563.76,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S126",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[1].cantidad",
+   "antes": 2400,
+   "despues": 2673,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S127",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Muebles Sierra Gorda S.A. de C.V. (demo)",
+   "despues": "Textiles Río Bravo S.A. de C.V. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S128",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 6,
+   "despues": 5,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S129",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Pelican Ridge Components Inc. (demo)",
+   "despues": "Gulfline Kitchenware Co. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S129",
+   "tipo": "moneda",
+   "regla": "R06",
+   "doc": "bl",
+   "campo": "moneda_valor",
+   "antes": "USD",
+   "despues": "MXN",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S130",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 339.11,
+   "despues": 311.77,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S131",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[0].descripcion",
+   "antes": "loseta",
+   "despues": "silla",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S134",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-09-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S135",
+   "tipo": "consignatario",
+   "regla": "R05",
+   "doc": "bl",
+   "campo": "consignatario",
+   "antes": "Hoteles Bahía Azul S.R.L. (demo)",
+   "despues": "Ferretería Cibao Central S.R.L. (demo)",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S135",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[1].descripcion",
+   "antes": "silla",
+   "despues": "tubo",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S136",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "8471.30",
+   "despues": "9401.69",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S137",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Laura Medina (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S139",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[0].descripcion",
+   "antes": "ollas",
+   "despues": "loseta",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S139",
+   "tipo": "tmec_periodo",
+   "regla": "R10",
+   "doc": "certificacion",
+   "campo": "periodo_hasta",
+   "antes": "2026-12-31",
+   "despues": "2027-10-28",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S140",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "9401.69",
+   "despues": "7323.93",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S141",
+   "tipo": "tmec_firma",
+   "regla": "R09",
+   "doc": "certificacion",
+   "campo": "firma",
+   "antes": "Rubén Ochoa (demo)",
+   "despues": null,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S141",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[1].hs",
+   "antes": "9401.69",
+   "despues": "8471.30",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S142",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 32169.28,
+   "despues": 34728.45,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S144",
+   "tipo": "valor",
+   "regla": "R07",
+   "doc": "factura",
+   "campo": "total",
+   "antes": 37439.6,
+   "despues": 41159.03,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S144",
+   "tipo": "hs",
+   "regla": "R04",
+   "doc": "factura",
+   "campo": "lineas[0].hs",
+   "antes": "8471.30",
+   "despues": "3917.23",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S145",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 21,
+   "despues": 19,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S148",
+   "tipo": "descripcion",
+   "regla": "R08",
+   "doc": "empaque",
+   "campo": "lineas[0].descripcion",
+   "antes": "laptop",
+   "despues": "tubo",
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S148",
+   "tipo": "cantidad",
+   "regla": "R01",
+   "doc": "empaque",
+   "campo": "lineas[0].cantidad",
+   "antes": 25,
+   "despues": 21,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  },
+  {
+   "juego": "S150",
+   "tipo": "peso",
+   "regla": "R02",
+   "doc": "bl",
+   "campo": "peso_bruto",
+   "antes": 1496.0,
+   "despues": 1404.33,
+   "detectado": {
+    "limpio": true,
+    "escaneado": true
+   }
+  }
+ ]
+}

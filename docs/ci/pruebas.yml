@@ -1,0 +1,22 @@
+name: pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install pillow numpy
+      # Pruebas deterministas: dataset, conciliación con lectura perfecta, módulo T-MEC (Python = JS), textos.
+      # El OCR completo (scripts/procesar.py) se corre en local: necesita Tesseract con eng+spa.
+      - run: python -m unittest discover -s tests -t .

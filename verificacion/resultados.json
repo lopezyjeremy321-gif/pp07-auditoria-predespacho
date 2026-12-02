@@ -1,0 +1,152 @@
+{
+ "fecha": "2026-12-02",
+ "ocr": "tesseract v5.4.0.20240606",
+ "llm": "ninguno: extracción por etiquetas + reglas (sin LLM)",
+ "umbral_confianza_calibrado": 0.61,
+ "particion": {
+  "calibracion": "S001-S050",
+  "evaluacion": "S051-S150"
+ },
+ "precision_por_campo": {
+  "limpios": 99.6,
+  "escaneados": 96.9,
+  "detalle": "verificacion/pipeline.json -> extraccion_eval.*.por_campo"
+ },
+ "errores_sembrados_detectados_pct": {
+  "limpios": 100.0,
+  "escaneados": 98.9,
+  "total_eval": 90
+ },
+ "campos_baja_confianza_a_revision": {
+  "campos_baja_confianza": 464,
+  "en_cola": 464,
+  "pct_enviados_a_revision": 100.0
+ },
+ "errores_silenciosos": {
+  "limpios": 2,
+  "escaneados": 21
+ },
+ "juegos_sin_intervencion_pct": {
+  "limpios": 21.0,
+  "escaneados": 2.0
+ },
+ "falsas_alarmas_escaneados": {
+  "juegos_sin_error_con_excepcion": 20,
+  "de": 31
+ },
+ "manuscritos_simulados_precision": 50.9,
+ "revision_usada": {
+  "juegos_en_cola": 12,
+  "campos_a_revisar_primer_juego": 8,
+  "campo_resaltado": 1,
+  "registro": [
+   {
+    "juego": "S087",
+    "doc": "factura",
+    "ruta": "moneda",
+    "accion": "aprobar",
+    "valor_anterior": "USD",
+    "valor_nuevo": "USD",
+    "revisor": "Revisora demo",
+    "cuando": "2026-12-02T19:30:03.430Z",
+    "segundos": 0
+   },
+   {
+    "juego": "S087",
+    "doc": "factura",
+    "ruta": "total",
+    "accion": "corregir",
+    "valor_anterior": 6979.85,
+    "valor_nuevo": "VALOR-CORREGIDO",
+    "revisor": "Revisora demo",
+    "cuando": "2026-12-02T19:30:03.479Z",
+    "segundos": 0
+   },
+   {
+    "juego": "S087",
+    "doc": "empaque",
+    "ruta": "total_peso_bruto",
+    "accion": "escalar",
+    "valor_anterior": 65455,
+    "valor_nuevo": 65455,
+    "revisor": "Revisora demo",
+    "cuando": "2026-12-02T19:30:03.529Z",
+    "segundos": 0
+   }
+  ],
+  "decisiones_mostradas": "3",
+  "persiste_tras_recargar": "3",
+  "csv_lineas": 4,
+  "agente_corregido": true
+ },
+ "tmec": {
+  "productos": {
+   "silla": "califica",
+   "mesa": "no_califica",
+   "sofa": "califica",
+   "alacena": "falta_informacion",
+   "escritorio": "no_califica"
+  },
+  "esperado": {
+   "silla": "califica",
+   "mesa": "no_califica",
+   "sofa": "califica",
+   "alacena": "falta_informacion",
+   "escritorio": "no_califica"
+  },
+  "escritorio_cambio_origen": [
+   "no_califica",
+   "califica"
+  ],
+  "sin_firma": {
+   "error": "Sin firma humana no hay borrador: nombre, cargo y la casilla de confirmación.",
+   "elementos": 0
+  },
+  "con_firma": {
+   "elementos": 10,
+   "error": ""
+  },
+  "expediente": [
+   {
+    "tipo": "Lista de materiales",
+    "descripcion": "Escritorio de oficina · Tablero contrachapado MX; Laminado decorativo MX; Estructura metálica US; Tornillería CN",
+    "fecha": "2026-12-02",
+    "conservar_hasta": "2031-12-02"
+   },
+   {
+    "tipo": "Borrador de certificación",
+    "descripcion": "Escritorio de oficina · HS 9403.30 · Ana Demo (demo)",
+    "fecha": "2026-12-02",
+    "conservar_hasta": "2031-12-02"
+   }
+  ]
+ },
+ "axe_violaciones_total": 0,
+ "paginas_x_modos": 12,
+ "errores_js": [],
+ "movil_sin_scroll_horizontal": true,
+ "pruebas": {
+  "ejecutadas": 13,
+  "ok": true,
+  "saltadas": 0
+ },
+ "criterios": {
+  "precision_limpios_ge_97": true,
+  "precision_escaneados_ge_90": true,
+  "deteccion_errores_sembrados_ge_95": true,
+  "baja_confianza_100_a_revision": true,
+  "tmec_5_productos_como_a_mano": true,
+  "tmec_sin_firma_no_genera": true,
+  "tmec_con_firma_genera_9_elementos": true,
+  "tmec_expediente_5_anios": true,
+  "revision_registra_quien_cuando_valor_anterior": true,
+  "exportacion_csv_y_agente": true,
+  "axe_0": true,
+  "movil_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ },
+ "criterios_explicacion": {
+  "tmec_con_firma_genera_9_elementos": "10 filas = estado del borrador + los 9 elementos mínimos del Anexo 5-A"
+ }
+}

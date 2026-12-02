@@ -1,0 +1,17 @@
+{
+ "_aviso": "REGLAS DE EJEMPLO para la demo. NO son el texto del Anexo 4-B del T-MEC/USMCA ni sustituyen el dictamen de un agente aduanal licenciado.",
+ "_fuentes": {
+  "formulas_vcr": "T-MEC/USMCA art. 4.5: VCR = (VT - VMN) / VT x 100 (valor de transacción) y VCR = (CN - VMN) / CN x 100 (costo neto); VMN incluye materiales de origen no determinado. https://ustr.gov/sites/default/files/files/agreements/FTA/USMCA/Text/04-Rules-of-Origin.pdf",
+  "umbrales": "60 % por valor de transacción y 50 % por costo neto: cifras del art. 4.2(d) y de muchas reglas específicas del Anexo 4-B (hay reglas con otros umbrales). Mismo PDF.",
+  "elementos_minimos": "Anexo 5-A: 9 elementos mínimos de la certificación de origen. https://www.cbp.gov/trade/priority-issues/trade-agreements/free-trade-agreements/USMCA/FAQs y https://www.trade.gov/sites/default/files/2023-09/us5.pdf",
+  "conservacion": "Art. 5.8: conservar registros al menos 5 años. https://www.trade.gov/sites/default/files/2023-09/us5.pdf"
+ },
+ "paises_tmec": ["MX", "US", "CA"],
+ "reglas": {
+  "9401.69": {"tipo": "CTC", "nivel": "partida", "es": "Cambio de partida (4 dígitos) desde cualquier otra partida.", "en": "Change of heading (4 digits) from any other heading."},
+  "9401.61": {"tipo": "CTC+VCR", "nivel": "partida", "vt": 60, "cn": 50, "es": "Cambio de partida Y valor de contenido regional (60 % VT o 50 % CN).", "en": "Change of heading AND regional value content (60% TV or 50% NC)."},
+  "9403.60": {"tipo": "CTC|VCR", "nivel": "partida", "vt": 60, "cn": 50, "es": "Cambio de partida, O valor de contenido regional (60 % VT o 50 % CN).", "en": "Change of heading, OR regional value content (60% TV or 50% NC)."},
+  "9403.40": {"tipo": "CTC", "nivel": "partida", "es": "Cambio de partida (4 dígitos) desde cualquier otra partida.", "en": "Change of heading (4 digits) from any other heading."},
+  "9403.30": {"tipo": "VCR", "vt": 60, "cn": 50, "es": "Solo valor de contenido regional (60 % VT o 50 % CN).", "en": "Regional value content only (60% TV or 50% NC)."}
+ }
+}

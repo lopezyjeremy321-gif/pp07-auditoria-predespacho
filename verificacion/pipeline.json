@@ -1,0 +1,1161 @@
+{
+ "fecha": "2026-12-02",
+ "ocr": "tesseract v5.4.0.20240606",
+ "llm": "ninguno: extracción por etiquetas + reglas (sin LLM)",
+ "juegos": 150,
+ "documentos_por_variante": 570,
+ "particion": {
+  "calibracion": "S001-S050",
+  "evaluacion": "S051-S150"
+ },
+ "umbral_confianza_calibrado": 0.61,
+ "regla_calibracion": "umbral más bajo con <=0,5 % de error en campos auto-aceptados (solo juegos de calibración)",
+ "tipo_documento_detectado_pct": {
+  "limpio": 100.0,
+  "escaneado": 100.0
+ },
+ "extraccion_eval": {
+  "limpio": {
+   "campos": 5403,
+   "correctos": 5381,
+   "precision": 99.6,
+   "por_campo": {
+    "bl.bultos": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.buque": {
+     "precision": 78.0,
+     "n": 100
+    },
+    "bl.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.embarcador": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.moneda_valor": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.numero": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.peso_bruto": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.puerto_carga": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.puerto_descarga": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.valor_declarado": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "certificacion.certificador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.exportador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.fecha_firma": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.firma": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.importador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.lineas.criterio": {
+     "precision": 100.0,
+     "n": 161
+    },
+    "certificacion.lineas.descripcion": {
+     "precision": 100.0,
+     "n": 161
+    },
+    "certificacion.lineas.hs": {
+     "precision": 100.0,
+     "n": 161
+    },
+    "certificacion.periodo_desde": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.periodo_hasta": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.productor": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.rol_certificador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "empaque.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.exportador": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.factura_ref": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.lineas.bultos": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "empaque.lineas.cantidad": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "empaque.lineas.descripcion": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "empaque.lineas.peso_bruto": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "empaque.lineas.peso_neto": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "empaque.total_bultos": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.total_peso_bruto": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.exportador": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.fecha": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.incoterm": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.lineas.cantidad": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.descripcion": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.hs": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.importe": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.precio": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.moneda": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.numero": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.total": {
+     "precision": 100.0,
+     "n": 100
+    }
+   },
+   "baja_confianza": 43,
+   "baja_confianza_pct": 0.8,
+   "errores_de_lectura": 22,
+   "errores_atrapados_por_confianza": 20,
+   "errores_silenciosos": 2,
+   "errores_silenciosos_pct": 0.0,
+   "precision_campos_auto_aceptados": 100.0
+  },
+  "escaneado": {
+   "campos": 5403,
+   "correctos": 5233,
+   "precision": 96.9,
+   "por_campo": {
+    "bl.bultos": {
+     "precision": 83.0,
+     "n": 100
+    },
+    "bl.buque": {
+     "precision": 92.0,
+     "n": 100
+    },
+    "bl.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.embarcador": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.moneda_valor": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.numero": {
+     "precision": 99.0,
+     "n": 100
+    },
+    "bl.peso_bruto": {
+     "precision": 80.0,
+     "n": 100
+    },
+    "bl.puerto_carga": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.puerto_descarga": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "bl.valor_declarado": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "certificacion.certificador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.exportador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.fecha_firma": {
+     "precision": 95.0,
+     "n": 80
+    },
+    "certificacion.firma": {
+     "precision": 68.8,
+     "n": 80
+    },
+    "certificacion.importador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.lineas.criterio": {
+     "precision": 89.4,
+     "n": 161
+    },
+    "certificacion.lineas.descripcion": {
+     "precision": 100.0,
+     "n": 161
+    },
+    "certificacion.lineas.hs": {
+     "precision": 100.0,
+     "n": 161
+    },
+    "certificacion.periodo_desde": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.periodo_hasta": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.productor": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "certificacion.rol_certificador": {
+     "precision": 100.0,
+     "n": 80
+    },
+    "empaque.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.exportador": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.factura_ref": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "empaque.lineas.bultos": {
+     "precision": 95.0,
+     "n": 200
+    },
+    "empaque.lineas.cantidad": {
+     "precision": 96.0,
+     "n": 200
+    },
+    "empaque.lineas.descripcion": {
+     "precision": 96.0,
+     "n": 200
+    },
+    "empaque.lineas.peso_bruto": {
+     "precision": 96.0,
+     "n": 200
+    },
+    "empaque.lineas.peso_neto": {
+     "precision": 95.5,
+     "n": 200
+    },
+    "empaque.total_bultos": {
+     "precision": 88.0,
+     "n": 100
+    },
+    "empaque.total_peso_bruto": {
+     "precision": 79.0,
+     "n": 100
+    },
+    "factura.consignatario": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.exportador": {
+     "precision": 99.0,
+     "n": 100
+    },
+    "factura.fecha": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.incoterm": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.lineas.cantidad": {
+     "precision": 99.5,
+     "n": 200
+    },
+    "factura.lineas.descripcion": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.hs": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.importe": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.lineas.precio": {
+     "precision": 100.0,
+     "n": 200
+    },
+    "factura.moneda": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.numero": {
+     "precision": 100.0,
+     "n": 100
+    },
+    "factura.total": {
+     "precision": 100.0,
+     "n": 100
+    }
+   },
+   "baja_confianza": 256,
+   "baja_confianza_pct": 4.7,
+   "errores_de_lectura": 170,
+   "errores_atrapados_por_confianza": 149,
+   "errores_silenciosos": 21,
+   "errores_silenciosos_pct": 0.4,
+   "precision_campos_auto_aceptados": 99.6
+  }
+ },
+ "manuscritos_simulados": {
+  "campos": 340,
+  "precision": 50.9
+ },
+ "deteccion": {
+  "limpio": {
+   "eval": {
+    "total": 90,
+    "detectados": 90,
+    "por_tipo": {
+     "bultos": {
+      "detectados": 7,
+      "total": 7,
+      "pct": 100.0
+     },
+     "cantidad": {
+      "detectados": 13,
+      "total": 13,
+      "pct": 100.0
+     },
+     "consignatario": {
+      "detectados": 11,
+      "total": 11,
+      "pct": 100.0
+     },
+     "descripcion": {
+      "detectados": 9,
+      "total": 9,
+      "pct": 100.0
+     },
+     "hs": {
+      "detectados": 8,
+      "total": 8,
+      "pct": 100.0
+     },
+     "moneda": {
+      "detectados": 14,
+      "total": 14,
+      "pct": 100.0
+     },
+     "peso": {
+      "detectados": 13,
+      "total": 13,
+      "pct": 100.0
+     },
+     "tmec_firma": {
+      "detectados": 5,
+      "total": 5,
+      "pct": 100.0
+     },
+     "tmec_periodo": {
+      "detectados": 6,
+      "total": 6,
+      "pct": 100.0
+     },
+     "valor": {
+      "detectados": 4,
+      "total": 4,
+      "pct": 100.0
+     }
+    },
+    "pct": 100.0
+   },
+   "todos": {
+    "total": 128,
+    "detectados": 128,
+    "pct": 100.0
+   },
+   "fp_juegos_limpios": 0,
+   "juegos_sin_error": 31,
+   "stp": 21,
+   "juegos": 100,
+   "excepciones_sin_error_sembrado": 0,
+   "excepciones_sin_error_sembrado_con_lectura_dudosa": 0,
+   "stp_pct": 21.0,
+   "fp_juegos_limpios_pct": 0.0
+  },
+  "escaneado": {
+   "eval": {
+    "total": 90,
+    "detectados": 89,
+    "por_tipo": {
+     "bultos": {
+      "detectados": 6,
+      "total": 7,
+      "pct": 85.7
+     },
+     "cantidad": {
+      "detectados": 13,
+      "total": 13,
+      "pct": 100.0
+     },
+     "consignatario": {
+      "detectados": 11,
+      "total": 11,
+      "pct": 100.0
+     },
+     "descripcion": {
+      "detectados": 9,
+      "total": 9,
+      "pct": 100.0
+     },
+     "hs": {
+      "detectados": 8,
+      "total": 8,
+      "pct": 100.0
+     },
+     "moneda": {
+      "detectados": 14,
+      "total": 14,
+      "pct": 100.0
+     },
+     "peso": {
+      "detectados": 13,
+      "total": 13,
+      "pct": 100.0
+     },
+     "tmec_firma": {
+      "detectados": 5,
+      "total": 5,
+      "pct": 100.0
+     },
+     "tmec_periodo": {
+      "detectados": 6,
+      "total": 6,
+      "pct": 100.0
+     },
+     "valor": {
+      "detectados": 4,
+      "total": 4,
+      "pct": 100.0
+     }
+    },
+    "pct": 98.9
+   },
+   "todos": {
+    "total": 128,
+    "detectados": 127,
+    "pct": 99.2
+   },
+   "fp_juegos_limpios": 20,
+   "juegos_sin_error": 31,
+   "stp": 2,
+   "juegos": 100,
+   "excepciones_sin_error_sembrado": 91,
+   "excepciones_sin_error_sembrado_con_lectura_dudosa": 80,
+   "stp_pct": 2.0,
+   "fp_juegos_limpios_pct": 64.5
+  }
+ },
+ "revision": {
+  "campos_baja_confianza": 464,
+  "en_cola": 464,
+  "pct_enviados_a_revision": 100.0
+ },
+ "tiempos": {
+  "ocr_segundos_por_documento_medio": 1.83,
+  "ocr_cpu_segundos_total": 2085.7,
+  "nota": "OCR en paralelo con 10 procesos (CPU de 12 hilos); el OCR se guarda en caché y no se repite"
+ },
+ "manifiesto_escaneado": [
+  {
+   "id": "S001",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S002",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S003",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S004",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S005",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S006",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S007",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S008",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S009",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S010",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S011",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S012",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S013",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S014",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S015",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S016",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S017",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S018",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S019",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S020",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S021",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S022",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S023",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S024",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S025",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S026",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S027",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S028",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S029",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S030",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S031",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S032",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S033",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S034",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S035",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S036",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S037",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S038",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S039",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S040",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S041",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S042",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S043",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S044",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S045",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S046",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S047",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S048",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S049",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S050",
+   "estado": "calibracion"
+  },
+  {
+   "id": "S051",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S052",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S053",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S054",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S055",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S056",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S057",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S058",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S059",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S060",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S061",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S062",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S063",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S064",
+   "estado": "error_no_detectado"
+  },
+  {
+   "id": "S065",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S066",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S067",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S068",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S069",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S070",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S071",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S072",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S073",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S074",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S075",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S076",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S077",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S078",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S079",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S080",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S081",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S082",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S083",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S084",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S085",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S086",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S087",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S088",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S089",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S090",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S091",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S092",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S093",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S094",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S095",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S096",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S097",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S098",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S099",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S100",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S101",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S102",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S103",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S104",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S105",
+   "estado": "sin_intervencion"
+  },
+  {
+   "id": "S106",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S107",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S108",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S109",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S110",
+   "estado": "sin_intervencion"
+  },
+  {
+   "id": "S111",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S112",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S113",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S114",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S115",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S116",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S117",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S118",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S119",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S120",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S121",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S122",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S123",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S124",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S125",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S126",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S127",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S128",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S129",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S130",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S131",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S132",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S133",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S134",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S135",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S136",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S137",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S138",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S139",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S140",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S141",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S142",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S143",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S144",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S145",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S146",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S147",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S148",
+   "estado": "error_detectado"
+  },
+  {
+   "id": "S149",
+   "estado": "a_revision"
+  },
+  {
+   "id": "S150",
+   "estado": "error_detectado"
+  }
+ ]
+}

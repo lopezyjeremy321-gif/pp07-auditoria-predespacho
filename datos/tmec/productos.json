@@ -1,0 +1,13 @@
+{
+ "_nota": "Fabricante ficticio. Valores por unidad en USD. vt = valor de transacción (sin fletes internacionales), cn = costo neto. Todo es DEMO.",
+ "fabricante": "Muebles Sierra Gorda S.A. de C.V. (demo)",
+ "domicilio": "Parque Industrial El Marqués (demo), Querétaro, México",
+ "importador": "Tidewater Home Goods LLC (demo)",
+ "productos": [
+  {"id": "silla", "es": "Silla de comedor de pino", "en": "Pine dining chair", "hs": "9401.69", "vt": 52.0, "cn": 44.0, "bom": "bom/silla.csv"},
+  {"id": "mesa", "es": "Mesa de comedor de madera", "en": "Wooden dining table", "hs": "9403.60", "vt": 260.0, "cn": 225.0, "bom": "bom/mesa.csv"},
+  {"id": "sofa", "es": "Sofá tapizado de tres plazas", "en": "Three-seat upholstered sofa", "hs": "9401.61", "vt": 640.0, "cn": 560.0, "bom": "bom/sofa.csv"},
+  {"id": "alacena", "es": "Alacena de cocina de madera", "en": "Wooden kitchen cabinet", "hs": "9403.40", "vt": 180.0, "cn": 150.0, "bom": "bom/alacena.csv"},
+  {"id": "escritorio", "es": "Escritorio de oficina", "en": "Office desk", "hs": "9403.30", "vt": 300.0, "cn": 255.0, "bom": "bom/escritorio.csv"}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "_aviso": "Sugerencias de clasificación para la demo: siempre las confirma una persona (agente aduanal). No es una clasificación legal.",
+ "pistas": [
+  {"palabras": ["silla", "chair", "asiento", "seat"], "hs": "9401", "es": "Asientos (partida 9401); sin tapizar con armazón de madera: 9401.69", "en": "Seats (heading 9401); not upholstered, wooden frame: 9401.69"},
+  {"palabras": ["sofa", "sofá", "tapizado", "upholstered"], "hs": "9401.61", "es": "Asientos tapizados con armazón de madera", "en": "Upholstered seats with wooden frame"},
+  {"palabras": ["mesa", "table", "escritorio", "desk", "alacena", "cabinet", "librero", "bookcase"], "hs": "9403", "es": "Los demás muebles (partida 9403): oficina .30, cocina .40, otros de madera .60", "en": "Other furniture (heading 9403): office .30, kitchen .40, other wooden .60"},
+  {"palabras": ["herraje", "herrajes", "fittings", "bisagra", "hinge", "jaladera"], "hs": "8302", "es": "Guarniciones y herrajes de metal común para muebles", "en": "Base metal mountings and fittings for furniture"},
+  {"palabras": ["tornillo", "tornillos", "tornilleria", "tornillería", "screw", "screws", "bolt"], "hs": "7318", "es": "Tornillos y pernos de fundición, hierro o acero", "en": "Screws and bolts of iron or steel"},
+  {"palabras": ["tela", "fabric", "tejido"], "hs": "5407", "es": "Tejidos de hilados de filamentos sintéticos (si es poliéster)", "en": "Woven fabrics of synthetic filament yarn (if polyester)"},
+  {"palabras": ["barniz", "varnish"], "hs": "3208", "es": "Pinturas y barnices a base de polímeros sintéticos", "en": "Paints and varnishes based on synthetic polymers"},
+  {"palabras": ["laminado", "laminate"], "hs": "4811", "es": "Papel y cartón recubiertos (laminado decorativo); confirmar composición", "en": "Coated paper and paperboard (decorative laminate); confirm composition"}
+ ]
+}

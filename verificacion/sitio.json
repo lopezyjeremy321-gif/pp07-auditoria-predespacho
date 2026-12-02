@@ -1,0 +1,23 @@
+{
+ "axe": {
+  "/pre-clearance-audit/ light": [],
+  "/es/auditoria-predespacho/ light": [],
+  "/review/ light": [],
+  "/es/revision/ light": [],
+  "/usmca-origin/ light": [],
+  "/es/origen-tmec/ light": [],
+  "/pre-clearance-audit/ dark": [],
+  "/es/auditoria-predespacho/ dark": [],
+  "/review/ dark": [],
+  "/es/revision/ dark": [],
+  "/usmca-origin/ dark": [],
+  "/es/origen-tmec/ dark": []
+ },
+ "movil_sin_scroll_horizontal /pre-clearance-audit/": true,
+ "movil_sin_scroll_horizontal /es/auditoria-predespacho/": true,
+ "movil_sin_scroll_horizontal /review/": true,
+ "movil_sin_scroll_horizontal /es/revision/": true,
+ "movil_sin_scroll_horizontal /usmca-origin/": true,
+ "movil_sin_scroll_horizontal /es/origen-tmec/": true,
+ "axe_total": 0
+}

@@ -1,0 +1,12 @@
+{
+ "_nota": "Tolerancias de la conciliación (editables por cliente). Valores de demostración: el agente aduanal socio los fija.",
+ "umbral_confianza": 0.9,
+ "cantidad_abs": 0,
+ "bultos_abs": 0,
+ "peso_pct": 2.0,
+ "peso_kg_min": 5.0,
+ "importe_abs": 0.05,
+ "valor_pct": 0.5,
+ "similitud_nombres": 0.85,
+ "periodo_max_dias": 366
+}

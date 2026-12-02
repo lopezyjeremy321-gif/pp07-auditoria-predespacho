@@ -1,0 +1,8 @@
+{
+ "_nota": "Resultados calculados A MANO antes de correr el motor (con las reglas de ejemplo de config/reglas_origen_demo.json). VMN = valor de materiales no originarios (incluye los de origen no determinado).",
+ "silla": {"resultado": "califica", "porque": "Regla: cambio de partida. Único insumo no originario: tornillos (CN, 7318), de otra partida que 9401. Cumple."},
+ "mesa": {"resultado": "no_califica", "vcr_vt": 51.5, "vcr_cn": 44.0, "porque": "Regla: cambio de partida O VCR. El tablero de Vietnam es 9403.91, misma partida 9403: no hay cambio. VMN = 120 + 6 = 126. VT: (260 - 126) / 260 = 51,5 % < 60. CN: (225 - 126) / 225 = 44,0 % < 50. No cumple ninguna."},
+ "sofa": {"resultado": "califica", "vcr_vt": 82.3, "vcr_cn": 79.8, "porque": "Regla: cambio de partida Y VCR. Tela (5407) y resortes (7320) cambian de partida. VMN = 95 + 18 = 113. VT: (640 - 113) / 640 = 82,3 % >= 60. Cumple las dos."},
+ "alacena": {"resultado": "falta_informacion", "porque": "Regla: cambio de partida. Los herrajes son de China y no tienen fracción HS en la lista de materiales: no se puede saber si cambian de partida."},
+ "escritorio": {"resultado": "no_califica", "vcr_vt": 55.0, "vcr_cn": 47.1, "porque": "Regla: solo VCR. El laminado no tiene origen documentado y cuenta como no originario (art. 4.5). VMN = 125 + 10 = 135. VT: (300 - 135) / 300 = 55,0 % < 60. CN: (255 - 135) / 255 = 47,1 % < 50. Si el proveedor documenta que el laminado es mexicano, VMN = 10 y el VCR por VT sería 96,7 %."}
+}
