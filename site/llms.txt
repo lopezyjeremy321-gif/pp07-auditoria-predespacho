@@ -1,0 +1,17 @@
+# Pre-clearance audit demo: OCR for trade documents
+
+> Demo with code on GitHub: reads commercial invoices, packing lists, bills of lading and USMCA certificates, cross-checks them and flags doubts for review.
+
+## Pages
+- [Pre-clearance audit demo: OCR for trade documents](https://pp07-auditoria-predespacho.vercel.app/pre-clearance-audit/): Demo with code on GitHub: reads commercial invoices, packing lists, bills of lading and USMCA certificates, cross-checks them and flags doubts for review.
+- [Auditoría pre-despacho con OCR: demo de documentos](https://pp07-auditoria-predespacho.vercel.app/es/auditoria-predespacho/): Demo con código en GitHub: lee factura comercial, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y manda las dudas a revisión.
+- [Calculadora de reglas de origen T-MEC (demo, VCR)](https://pp07-auditoria-predespacho.vercel.app/es/origen-tmec/): Cambie el origen o la fracción de un insumo y vea el contenido regional recalculado. Demo con datos ficticios; el borrador exige la firma de una persona.
+- [Cola de revisión humana para documentos aduaneros (demo)](https://pp07-auditoria-predespacho.vercel.app/es/revision/): Pruebe la pantalla de revisión de la demo: 12 embarques escaneados de mayor riesgo; apruebe, corrija o escale cada campo. Nada sale de su navegador.
+- [Human review queue demo for customs documents](https://pp07-auditoria-predespacho.vercel.app/review/): Try the review screen of the pre-clearance audit demo: 12 high-risk scanned shipments; approve, correct or escalate fields. Nothing leaves your browser.
+- [USMCA rules of origin calculator demo (RVC)](https://pp07-auditoria-predespacho.vercel.app/usmca-origin/): Change a material's origin or HS code and see regional value content recomputed. Demo with fictitious data; the certificate draft needs a human signature.
+
+## About
+- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
+- Contact: jeremy@jeiperdservices.com
+
+<!-- generado por scripts/seo.py -->
