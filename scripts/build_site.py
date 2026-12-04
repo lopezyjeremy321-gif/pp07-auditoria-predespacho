@@ -42,9 +42,9 @@ def n(x, es, suf=""):
 
 T = {
     "en": {"skip": "Skip to content", "tag": "P7 · Pre-clearance audit · demo", "ol": "Español", "nav": ("Case study", "Review screen", "USMCA module"),
-           "title": "Pre-clearance audit with human approval · trade documents EN/ES",
-           "desc": "Proof of concept: OCR, extraction and reconciliation of commercial invoice, packing list, bill of lading and USMCA certification across 150 fictitious shipments, with a human review queue. Real measured numbers.",
-           "sello": "DOES NOT CERTIFY ORIGIN · DOES NOT CLASSIFY", "h1": "Pre-clearance audit with human approval",
+           "title": "Pre-clearance document audit for forwarders | Jeiperd",
+           "desc": "Demo with code: reads commercial invoices, packing lists, B/Ls and USMCA certificates, cross-checks them and flags doubts. Try the review screen.",
+           "sello": "DOES NOT CERTIFY ORIGIN · DOES NOT CLASSIFY", "h1": "Pre-clearance audit of trade documents with human approval",
            "hero": "Built for the operations manager of a Miami forwarder moving cargo to the Dominican Republic and Mexico. The system reads invoice, packing list, bill of lading and USMCA certification in English or Spanish, digital or scanned, cross-checks them and sends every mismatch or doubtful field to a person before the customs broker signs.",
            "cta": "Open the review screen", "cta2": "USMCA origin module",
            "man_h": "The 150 document sets (scanned version), one square each", "man_l": {"sin_intervencion": "no intervention needed", "a_revision": "sent to review (doubtful reading or false alarm)",
@@ -54,7 +54,7 @@ T = {
            "cols": ("Metric", "Target", "Clean", "Scanned", "Met?"), "si": "yes", "no": "no",
            "m": ["Field accuracy", "Seeded errors caught", "Low-confidence fields sent to human review"],
            "extra_h": "What the targets don't show", "extra": [
-               "Wrong fields auto-accepted (silent errors): {sil_l} clean, {sil_e} scanned. These are the dangerous ones; they get past the queue unless an exception catches them.",
+               "Wrong fields auto-accepted with no warning (unflagged errors): {sil_l} clean, {sil_e} scanned. These are the dangerous ones; they get past the queue unless an exception catches them.",
                "Simulated handwritten fields: {man} % read correctly. Tesseract reads handwriting badly; the system detects letters taller than the document's type and sends them to review.",
                "False alarms on scans: {fp} of {sin} error-free sets raised at least one exception, almost always from a misread number; {dud} of {extra} such exceptions were marked as a doubtful reading.",
                "Sets that went through with no human touch: {stp_l} clean, {stp_e} scanned (only {sin} of 100 sets had no seeded error).",
@@ -75,20 +75,20 @@ T = {
                                                     "The demo review screen stores its log in this browser's localStorage. Production needs named accounts and a server-side tamper-evident log.",
                                                     "Stack simplified from the prompt (FastAPI, Next.js, Postgres): Python pipeline plus a static site, so anyone can rerun it."],
            "src_h": "Sources", "files_h": "Files", "biz": "Business offer built on this (N10)",
-           "rev_title": "Review screen · pre-clearance audit", "rev_h1": "Human review queue",
+           "rev_title": "Customs document review queue for forwarders | Jeiperd", "rev_h1": "Human review queue for customs documents (demo)",
            "rev_p": "The 12 highest-risk evaluation sets (scanned). Click a field to highlight it on the document. Approve, correct or escalate: each decision is saved in this browser (who, when, previous value, seconds). Nothing leaves your browser.",
            "rev_revisor": "Reviewer name", "rev_cola": "Queue (by risk)", "rev_exc": "Exceptions", "rev_items": "Fields to review", "rev_metr": "Session metrics (this browser)",
            "rev_m": ("Decisions", "Average review time", "Corrections", "Escalations"), "rev_exp": ("Download log (JSON)", "Download log (CSV)", "Export for the broker (TXT)", "Clear log"),
-           "tmec_title": "USMCA origin module · demo", "tmec_h1": "USMCA origin check (demo, needs a human signature)",
+           "tmec_title": "USMCA origin calculator for exporters (demo) | Jeiperd", "tmec_h1": "USMCA rules of origin calculator (demo, needs a human signature)",
            "tmec_intro": "Change a material's origin or HS code and the result is recomputed. The certification draft with the 9 minimum data elements is only generated after a human signs. Each draft and its bill of materials go into a 5-year file (stored in this browser for the demo).",
            "t_prod": "Product", "t_bom": "Bill of materials", "t_cols": ("Material", "HS", "Origin", "Cost USD"), "t_sug": "Assisted classification (always to be confirmed)",
            "t_res": "Result", "t_vmn": "Non-originating value (VNM)", "t_vt": "RVC, transaction value", "t_cn": "RVC, net cost", "t_firma": "Human signature",
            "t_nombre": "Full name", "t_cargo": "Position", "t_acepto": "I have reviewed the bill of materials and the result with our customs broker, and I sign as the responsible person.",
            "t_btn": "Sign and generate draft", "t_cert": "Certification draft", "t_exp": "5-year file", "t_borrar": "Clear file"},
     "es": {"skip": "Saltar al contenido", "tag": "P7 · Auditoría pre-despacho · demo", "ol": "English", "nav": ("Caso de estudio", "Pantalla de revisión", "Módulo T-MEC"),
-           "title": "Auditoría pre-despacho con aprobación humana · documentos de comercio exterior EN/ES",
-           "desc": "Prueba técnica: OCR, extracción y conciliación de factura comercial, lista de empaque, conocimiento de embarque y certificación T-MEC en 150 embarques ficticios, con cola de revisión humana. Cifras reales medidas.",
-           "sello": "NO CERTIFICA ORIGEN · NO CLASIFICA", "h1": "Auditoría pre-despacho con aprobación humana",
+           "title": "Auditoría pre-despacho para agentes de carga | Jeiperd",
+           "desc": "Demo con código: lee factura, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y marca las dudas. Pruebe la revisión.",
+           "sello": "NO CERTIFICA ORIGEN · NO CLASIFICA", "h1": "Auditoría pre-despacho de documentos de comercio exterior con aprobación humana",
            "hero": "Pensada para el gerente de operaciones de un forwarder de Miami que mueve carga a República Dominicana y México. El sistema lee factura, lista de empaque, conocimiento de embarque y certificación T-MEC en español o inglés, digitales o escaneados, los cruza y manda cada discrepancia o dato dudoso a una persona antes de que firme el agente aduanal.",
            "cta": "Abrir la pantalla de revisión", "cta2": "Módulo de origen T-MEC",
            "man_h": "Los 150 juegos de documentos (versión escaneada), un cuadro cada uno", "man_l": {"sin_intervencion": "sin intervención", "a_revision": "a revisión (lectura dudosa o falsa alarma)",
@@ -98,7 +98,7 @@ T = {
            "cols": ("Métrica", "Meta", "Limpios", "Escaneados", "¿Cumple?"), "si": "sí", "no": "no",
            "m": ["Precisión por campo", "Errores sembrados detectados", "Campos de baja confianza enviados a revisión humana"],
            "extra_h": "Lo que las metas no enseñan", "extra": [
-               "Campos mal leídos que se aceptaron solos (errores silenciosos): {sil_l} en limpios, {sil_e} en escaneados. Son los peligrosos: pasan la cola salvo que una excepción los atrape.",
+               "Campos mal leídos que se aceptaron solos sin aviso (errores no marcados): {sil_l} en limpios, {sil_e} en escaneados. Son los peligrosos: pasan la cola salvo que una excepción los atrape.",
                "Campos manuscritos simulados: {man} % leídos bien. Tesseract lee mal la letra a mano; el sistema detecta letras más altas que las del documento y las manda a revisión.",
                "Falsas alarmas en escaneados: {fp} de {sin} juegos sin error sembrado levantaron al menos una excepción, casi siempre por un número mal leído; {dud} de esas {extra} excepciones iban marcadas como lectura dudosa.",
                "Juegos que pasaron sin tocar: {stp_l} limpios, {stp_e} escaneados (solo {sin} de 100 juegos no tenían error sembrado).",
@@ -119,11 +119,11 @@ T = {
                                                     "La pantalla de revisión de la demo guarda su registro en el localStorage de este navegador. En producción hacen falta cuentas nominales y un registro inalterable en el servidor.",
                                                     "Stack simplificado frente al prompt (FastAPI, Next.js, Postgres): pipeline en Python más un sitio estático, para que cualquiera lo pueda volver a correr."],
            "src_h": "Fuentes", "files_h": "Archivos", "biz": "Oferta de negocio basada en esto (N10)",
-           "rev_title": "Pantalla de revisión · auditoría pre-despacho", "rev_h1": "Cola de revisión humana",
+           "rev_title": "Cola de revisión de documentos aduaneros | Jeiperd", "rev_h1": "Cola de revisión humana de documentos aduaneros (demo)",
            "rev_p": "Los 12 juegos de evaluación (escaneados) con más riesgo. Pulse un campo para resaltarlo en el documento. Apruebe, corrija o escale: cada decisión se guarda en este navegador (quién, cuándo, valor anterior, segundos). Nada sale de su navegador.",
            "rev_revisor": "Nombre de quien revisa", "rev_cola": "Cola (por riesgo)", "rev_exc": "Excepciones", "rev_items": "Campos a revisar", "rev_metr": "Métricas de la sesión (este navegador)",
            "rev_m": ("Decisiones", "Tiempo medio de revisión", "Correcciones", "Escalados"), "rev_exp": ("Descargar registro (JSON)", "Descargar registro (CSV)", "Exportar para el agente (TXT)", "Borrar registro"),
-           "tmec_title": "Módulo de origen T-MEC · demo", "tmec_h1": "Revisión de origen T-MEC (demo, requiere firma humana)",
+           "tmec_title": "Calculadora de origen T-MEC para exportadores | Jeiperd", "tmec_h1": "Calculadora de reglas de origen T-MEC (demo, requiere firma humana)",
            "tmec_intro": "Cambie el origen o la fracción de un insumo y el resultado se recalcula. El borrador de certificación con los 9 elementos mínimos solo se genera tras la firma de una persona. Cada borrador y su lista de materiales entran en un expediente de 5 años (guardado en este navegador para la demo).",
            "t_prod": "Producto", "t_bom": "Lista de materiales", "t_cols": ("Insumo", "HS", "Origen", "Costo USD"), "t_sug": "Clasificación asistida (siempre a confirmar)",
            "t_res": "Resultado", "t_vmn": "Valor de materiales no originarios (VMN)", "t_vt": "VCR, valor de transacción", "t_cn": "VCR, costo neto", "t_firma": "Firma humana",
@@ -237,7 +237,7 @@ def inicio(lang):
                                                                                             "verificacion/exportacion/agente.txt", "config/tolerancias.json", "config/reglas_origen_demo.json"))
     alt = RUTAS["es" if lang == "en" else "en"]["inicio"]
     return head(lang, t["title"], t["desc"], RUTAS[lang]["inicio"], alt) + "<body>" + barra(lang, "inicio") + f"""
-<div class="hero"><div><p class="sello">{t["sello"]}</p><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p>
+<div class="hero"><div><h1>{E(t["h1"])}</h1><p>{E(t["hero"])}</p><p class="sello">{t["sello"]}</p>
 <p class="acciones"><a class="cta" href="{RUTAS[lang]["rev"]}">{t["cta"]}</a><a class="cta sec" href="{RUTAS[lang]["tmec"]}">{t["cta2"]}</a></p><div class="cifras">{cifras}</div></div>
 {manifiesto(lang, r)}</div></header>
 <main id="main" class="wrap">
@@ -248,7 +248,7 @@ def inicio(lang):
 <section aria-labelledby="h-det"><h2 id="h-det">{t["det_h"]}</h2><div class="tabla"><table><thead><tr>{"".join(f"<th scope='col'>{c}</th>" for c in t["det_c"])}</tr></thead><tbody>{td}</tbody></table></div>
 <details><summary>{t["campos_h"]}</summary><div class="tabla"><table><thead><tr>{"".join(f"<th scope='col'>{c}</th>" for c in t["campos_c"])}</tr></thead><tbody>{tc}</tbody></table></div></details></section>
 <section aria-labelledby="h-tmec"><h2 id="h-tmec">{t["tmec_h"]}</h2><p class="lead">{E(t["tmec_p"])}</p>
-<div class="tabla"><table><thead><tr>{"".join(f"<th scope='col'>{c}</th>" for c in t["tmec_c"])}</tr></thead><tbody>{tm}</tbody></table></div><p><a class="cta" href="{RUTAS[lang]["tmec"]}">{t["tmec_l"]}</a></p></section>
+<div class="tabla"><table><thead><tr>{"".join(f"<th scope='col'>{c}</th>" for c in t["tmec_c"])}</tr></thead><tbody>{tm}</tbody></table></div><p><a class="cta sec" href="{RUTAS[lang]["tmec"]}">{t["tmec_l"]}</a></p></section>
 <section aria-labelledby="h-lim"><h2 id="h-lim">{t["lim_h"]}</h2><ul class="pasos">{"".join(f"<li>{E(x)}</li>" for x in t["lim"])}</ul></section>
 <section aria-labelledby="h-files"><h2 id="h-files">{t["files_h"]}</h2><ul>{archivos}</ul><h3>{t["src_h"]}</h3><ul>{fuentes}</ul></section>
 </main>{pie(lang)}</body></html>"""
@@ -288,7 +288,7 @@ def pagina_tmec(lang):
     alt = RUTAS["es" if lang == "en" else "en"]["tmec"]
     fuentes = "".join(f'<li><a href="{u}">{E(x)}</a></li>' for x, u in FUENTES[:3])
     return head(lang, t["tmec_title"], t["tmec_intro"], RUTAS[lang]["tmec"], alt) + "<body>" + barra(lang, "tmec") + f"""
-<div class="hero"><div><p class="sello">{t["sello"]}</p><h1>{E(t["tmec_h1"])}</h1><p>{E(t["tmec_intro"])}</p></div></div></header>
+<div class="hero"><div><h1>{E(t["tmec_h1"])}</h1><p>{E(t["tmec_intro"])}</p><p class="sello">{t["sello"]}</p></div></div></header>
 <main id="main" class="wrap"><section aria-labelledby="h-t"><h2 id="h-t">{E(d["fabricante"])}</h2>
 <div class="tmec"><div><label for="t-producto">{t["t_prod"]}</label> <select id="t-producto">{opciones}</select><p id="t-regla" class="lead"></p>
 <h3>{t["t_bom"]}</h3><div class="tabla"><table><thead><tr>{"".join(f"<th scope='col'>{c}</th>" for c in t["t_cols"])}</tr></thead><tbody id="t-bom"></tbody></table></div>

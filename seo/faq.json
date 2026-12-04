@@ -49,7 +49,7 @@
       "a": "One of the seven package-count mismatches, so 89 of 90 planted errors were caught on scans. On clean files it caught all 90."
     },
     {
-      "q": "What is a silent error in document OCR and how many did this demo have?",
+      "q": "What is an unflagged error in document OCR and how many did this demo have?",
       "a": "A field read wrong and accepted without review. There were 2 on clean files (0.04%) and 21 on scans (0.4%); they are the dangerous ones because they only get caught if a reconciliation rule cites them."
     },
     {
@@ -396,7 +396,7 @@
     },
     {
       "q": "Will my team have to check every single field on every document?",
-      "a": "No. Only fields below the confidence threshold or cited by an exception go to the queue; the rest are accepted automatically, which is where the 0.4% silent errors on scans came from."
+      "a": "No. Only fields below the confidence threshold or cited by an exception go to the queue; the rest are accepted automatically, which is where the 0.4% unflagged errors on scans came from."
     },
     {
       "q": "Does the OCR need a GPU or special hardware?",
@@ -453,7 +453,7 @@
       "a": "Uno de los siete de «bultos distintos», así que detectó 89 de 90 errores sembrados en escaneados. En los archivos limpios detectó los 90."
     },
     {
-      "q": "¿Qué es un error silencioso en el OCR de documentos y cuántos tuvo la demo?",
+      "q": "¿Qué es un error no marcado en el OCR de documentos y cuántos tuvo la demo?",
       "a": "Un campo mal leído que se acepta sin revisión. Hubo 2 en limpios (0,04 %) y 21 en escaneados (0,4 %); son los peligrosos, porque solo se atrapan si una regla de conciliación los cita."
     },
     {
@@ -800,7 +800,7 @@
     },
     {
       "q": "¿Mi equipo tendrá que revisar cada campo de cada documento?",
-      "a": "No. Solo van a la cola los campos bajo el umbral de confianza o citados por una excepción; el resto se acepta solo, y ahí es donde aparecieron los errores silenciosos del 0,4 % en escaneados."
+      "a": "No. Solo van a la cola los campos bajo el umbral de confianza o citados por una excepción; el resto se acepta solo, y ahí es donde aparecieron los errores no marcados del 0,4 % en escaneados."
     },
     {
       "q": "¿El OCR necesita una GPU o equipo especial?",

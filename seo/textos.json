@@ -1,34 +1,34 @@
 {
   "/pre-clearance-audit/": {
-    "title": "Pre-clearance audit demo: OCR for trade documents",
-    "description": "Demo with code on GitHub: reads commercial invoices, packing lists, bills of lading and USMCA certificates, cross-checks them and flags doubts for review."
+    "title": "Pre-clearance document audit for forwarders | Jeiperd",
+    "description": "Demo with code: reads commercial invoices, packing lists, B/Ls and USMCA certificates, cross-checks them and flags doubts. Try the review screen."
   },
   "/review/": {
-    "title": "Human review queue demo for customs documents",
+    "title": "Customs document review queue for forwarders | Jeiperd",
     "description": "Try the review screen of the pre-clearance audit demo: 12 high-risk scanned shipments; approve, correct or escalate fields. Nothing leaves your browser."
   },
   "/usmca-origin/": {
-    "title": "USMCA rules of origin calculator demo (RVC)",
-    "description": "Change a material's origin or HS code and see regional value content recomputed. Demo with fictitious data; the certificate draft needs a human signature."
+    "title": "USMCA origin calculator for exporters (demo) | Jeiperd",
+    "description": "Change a material’s origin or HS code and see regional value content recomputed. Demo with fictitious data; the certificate draft needs a human signature."
   },
   "/es/auditoria-predespacho/": {
-    "title": "Auditoría pre-despacho con OCR: demo de documentos",
-    "description": "Demo con código en GitHub: lee factura comercial, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y manda las dudas a revisión."
+    "title": "Auditoría pre-despacho para agentes de carga | Jeiperd",
+    "description": "Demo con código: lee factura, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y marca las dudas. Pruebe la revisión."
   },
   "/es/revision/": {
-    "title": "Cola de revisión humana para documentos aduaneros (demo)",
+    "title": "Cola de revisión de documentos aduaneros | Jeiperd",
     "description": "Pruebe la pantalla de revisión de la demo: 12 embarques escaneados de mayor riesgo; apruebe, corrija o escale cada campo. Nada sale de su navegador."
   },
   "/es/origen-tmec/": {
-    "title": "Calculadora de reglas de origen T-MEC (demo, VCR)",
+    "title": "Calculadora de origen T-MEC para exportadores | Jeiperd",
     "description": "Cambie el origen o la fracción de un insumo y vea el contenido regional recalculado. Demo con datos ficticios; el borrador exige la firma de una persona."
   },
   "/": {
-    "title": "Pre-clearance audit demo: OCR for trade documents",
-    "description": "Demo with code on GitHub: reads commercial invoices, packing lists, bills of lading and USMCA certificates, cross-checks them and flags doubts for review."
+    "title": "Pre-clearance document audit for forwarders | Jeiperd",
+    "description": "Demo with code: reads commercial invoices, packing lists, B/Ls and USMCA certificates, cross-checks them and flags doubts. Try the review screen."
   },
   "/es/": {
-    "title": "Auditoría pre-despacho con OCR: demo de documentos",
-    "description": "Demo con código en GitHub: lee factura comercial, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y manda las dudas a revisión."
+    "title": "Auditoría pre-despacho para agentes de carga | Jeiperd",
+    "description": "Demo con código: lee factura, lista de empaque, conocimiento de embarque y certificación T-MEC, los cruza y marca las dudas. Pruebe la revisión."
   }
 }
