@@ -1,0 +1,106 @@
+{
+  "/": [
+    {
+      "q": "Does this pre-clearance audit replace my licensed customs broker?",
+      "a": "No. It never certifies origin, classifies goods or issues an opinion; it cross-checks the documents and sends every mismatch or doubtful field to a person before the customs broker signs."
+    },
+    {
+      "q": "Which shipping documents does it cross-check, and in what languages?",
+      "a": "Commercial invoice, packing list, bill of lading and USMCA certification, in English or Spanish, digital or scanned. It applies 11 reconciliation rules across them, and every exception is explained in Spanish and English."
+    },
+    {
+      "q": "How accurate is the OCR on scanned invoices and bills of lading?",
+      "a": "On 100 synthetic evaluation sets it read 96.9% of fields correctly on scans and 99.6% on clean files, and caught 98.9% of seeded errors on scans. The documents are generated, so a pilot with real paperwork will give lower numbers."
+    },
+    {
+      "q": "What happens when a field is handwritten or hard to read?",
+      "a": "It goes to the human review queue, like every field below the confidence threshold or cited by an exception, to be approved, corrected or escalated, and each decision is logged. Simulated handwriting was read correctly only 50.9% of the time."
+    },
+    {
+      "q": "Does it use a language model to read the customs documents?",
+      "a": "No language model was used. Extraction is local Tesseract 5 OCR plus fuzzy label matching and validation rules, at about 1.83 seconds per page on CPU."
+    },
+    {
+      "q": "What does it export for my customs broker's system?",
+      "a": "A CSV of fields, a JSON file per document set and a pipe-delimited flat file for the broker's system."
+    }
+  ],
+  "/pre-clearance-audit/": [
+    {
+      "q": "Does this pre-clearance audit replace my licensed customs broker?",
+      "a": "No. It never certifies origin, classifies goods or issues an opinion; it cross-checks the documents and sends every mismatch or doubtful field to a person before the customs broker signs."
+    },
+    {
+      "q": "Which shipping documents does it cross-check, and in what languages?",
+      "a": "Commercial invoice, packing list, bill of lading and USMCA certification, in English or Spanish, digital or scanned. It applies 11 reconciliation rules across them, and every exception is explained in Spanish and English."
+    },
+    {
+      "q": "How accurate is the OCR on scanned invoices and bills of lading?",
+      "a": "On 100 synthetic evaluation sets it read 96.9% of fields correctly on scans and 99.6% on clean files, and caught 98.9% of seeded errors on scans. The documents are generated, so a pilot with real paperwork will give lower numbers."
+    },
+    {
+      "q": "What happens when a field is handwritten or hard to read?",
+      "a": "It goes to the human review queue, like every field below the confidence threshold or cited by an exception, to be approved, corrected or escalated, and each decision is logged. Simulated handwriting was read correctly only 50.9% of the time."
+    },
+    {
+      "q": "Does it use a language model to read the customs documents?",
+      "a": "No language model was used. Extraction is local Tesseract 5 OCR plus fuzzy label matching and validation rules, at about 1.83 seconds per page on CPU."
+    },
+    {
+      "q": "What does it export for my customs broker's system?",
+      "a": "A CSV of fields, a JSON file per document set and a pipe-delimited flat file for the broker's system."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿La auditoría pre-despacho reemplaza a mi agente aduanal licenciado?",
+      "a": "No. Nunca certifica origen, ni clasifica, ni da dictamen: cruza los documentos y manda cada discrepancia o dato dudoso a una persona antes de que firme el agente aduanal."
+    },
+    {
+      "q": "¿Qué documentos de embarque cruza y en qué idiomas?",
+      "a": "Factura, lista de empaque, conocimiento de embarque y certificación T-MEC, en español o inglés, digitales o escaneados. Aplica 11 reglas de conciliación entre ellos y cada excepción se explica en español e inglés."
+    },
+    {
+      "q": "¿Qué tan preciso es el OCR con facturas y conocimientos de embarque escaneados?",
+      "a": "En 100 juegos sintéticos de evaluación leyó bien el 96,9 % de los campos escaneados y el 99,6 % de los limpios, y detectó el 98,9 % de los errores sembrados en escaneados. Los documentos son generados, así que un piloto con documentos reales dará cifras más bajas."
+    },
+    {
+      "q": "¿Qué pasa si un campo viene escrito a mano o no se lee bien?",
+      "a": "Va a la cola de revisión humana, como todo campo bajo el umbral de confianza o citado por una excepción, para aprobarlo, corregirlo o escalarlo, y cada decisión queda registrada. La letra a mano simulada solo se leyó bien en el 50,9 % de los casos."
+    },
+    {
+      "q": "¿Usa un modelo de lenguaje para leer los documentos aduanales?",
+      "a": "No se usó ningún modelo de lenguaje. La extracción es OCR Tesseract 5 local más búsqueda difusa de etiquetas y reglas de validación, a unos 1,83 s por página en CPU."
+    },
+    {
+      "q": "¿Qué exporta para el sistema de mi agente aduanal?",
+      "a": "Un CSV de campos, un JSON por juego de documentos y un archivo plano delimitado por «|» para el sistema del agente."
+    }
+  ],
+  "/es/auditoria-predespacho/": [
+    {
+      "q": "¿La auditoría pre-despacho reemplaza a mi agente aduanal licenciado?",
+      "a": "No. Nunca certifica origen, ni clasifica, ni da dictamen: cruza los documentos y manda cada discrepancia o dato dudoso a una persona antes de que firme el agente aduanal."
+    },
+    {
+      "q": "¿Qué documentos de embarque cruza y en qué idiomas?",
+      "a": "Factura, lista de empaque, conocimiento de embarque y certificación T-MEC, en español o inglés, digitales o escaneados. Aplica 11 reglas de conciliación entre ellos y cada excepción se explica en español e inglés."
+    },
+    {
+      "q": "¿Qué tan preciso es el OCR con facturas y conocimientos de embarque escaneados?",
+      "a": "En 100 juegos sintéticos de evaluación leyó bien el 96,9 % de los campos escaneados y el 99,6 % de los limpios, y detectó el 98,9 % de los errores sembrados en escaneados. Los documentos son generados, así que un piloto con documentos reales dará cifras más bajas."
+    },
+    {
+      "q": "¿Qué pasa si un campo viene escrito a mano o no se lee bien?",
+      "a": "Va a la cola de revisión humana, como todo campo bajo el umbral de confianza o citado por una excepción, para aprobarlo, corregirlo o escalarlo, y cada decisión queda registrada. La letra a mano simulada solo se leyó bien en el 50,9 % de los casos."
+    },
+    {
+      "q": "¿Usa un modelo de lenguaje para leer los documentos aduanales?",
+      "a": "No se usó ningún modelo de lenguaje. La extracción es OCR Tesseract 5 local más búsqueda difusa de etiquetas y reglas de validación, a unos 1,83 s por página en CPU."
+    },
+    {
+      "q": "¿Qué exporta para el sistema de mi agente aduanal?",
+      "a": "Un CSV de campos, un JSON por juego de documentos y un archivo plano delimitado por «|» para el sistema del agente."
+    }
+  ]
+}
