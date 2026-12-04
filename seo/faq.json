@@ -23,32 +23,384 @@
     {
       "q": "What does it export for my customs broker's system?",
       "a": "A CSV of fields, a JSON file per document set and a pipe-delimited flat file for the broker's system."
+    },
+    {
+      "q": "What is a pre-clearance document audit for a freight forwarder?",
+      "a": "It is checking that the commercial invoice, packing list, bill of lading and origin certification agree with each other before the customs broker files. This demo automates that cross-check and sends every doubt to a person."
+    },
+    {
+      "q": "Is the code for this customs document OCR demo open source?",
+      "a": "Yes. The repository is on GitHub under the MIT license, with the dataset generator, the OCR pipeline, the reconciliation rules and the site."
+    },
+    {
+      "q": "Are the shipments in the demo real customer documents?",
+      "a": "No. They are 150 fictitious document sets (570 documents) from invented companies marked (demo); no real third-party paperwork was used."
+    },
+    {
+      "q": "Why test customs OCR on synthetic documents instead of real paperwork?",
+      "a": "Because the true value of every field and every planted error is known in advance, so accuracy can be measured exactly. The images regenerate identically from a fixed seed, so anyone can rerun the numbers."
+    },
+    {
+      "q": "What kinds of errors were planted in the test shipping documents?",
+      "a": "128 errors of 10 types: quantities, weights, package counts, inconsistent HS codes, different consignee, different currency, totals that do not add up, different descriptions, missing USMCA signature and a blanket period over 12 months."
+    },
+    {
+      "q": "Which planted error did the audit miss on scanned documents?",
+      "a": "One of the seven package-count mismatches, so 89 of 90 planted errors were caught on scans. On clean files it caught all 90."
+    },
+    {
+      "q": "What is a silent error in document OCR and how many did this demo have?",
+      "a": "A field read wrong and accepted without review. There were 2 on clean files (0.04%) and 21 on scans (0.4%); they are the dangerous ones because they only get caught if a reconciliation rule cites them."
+    },
+    {
+      "q": "How many false alarms does the audit raise on scanned documents?",
+      "a": "20 of the 31 scanned sets with no planted error raised at least one exception, almost always a misread weight or package count; 80 of those 91 exceptions were marked as a doubtful reading. On clean files there were none."
+    },
+    {
+      "q": "How was the OCR confidence threshold chosen?",
+      "a": "It is 0.61, the lowest value that kept errors among auto-accepted fields at or below 0.5%, fixed using only calibration sets S001 to S050."
+    },
+    {
+      "q": "Why are calibration sets kept separate from the evaluation sets?",
+      "a": "Picking the threshold on the same data you score would flatter the results. So S001 to S050 only set the threshold and every published number comes from S051 to S150."
+    },
+    {
+      "q": "How is the confidence score of each extracted field calculated?",
+      "a": "A field takes the lowest confidence among its words, and it is lowered further if a validation fails, such as a number format, a date or the arithmetic."
+    },
+    {
+      "q": "Does the extraction depend on fixed templates or field coordinates?",
+      "a": "No. Each field is found by fuzzy matching of its label, without fixed coordinates, and the dataset uses two label templates per document type to test that."
+    },
+    {
+      "q": "How does it detect the document type and the language of each page?",
+      "a": "From the labels it reads: the words on the page tell whether it is an invoice, packing list, bill of lading or USMCA certification, and whether it is in English or Spanish."
+    },
+    {
+      "q": "Which fields does the OCR read worst on scanned documents?",
+      "a": "The USMCA certification signature (68.8%), the packing list total gross weight (79%), the bill of lading gross weight (80%) and its package count (83%). Most other fields were at or near 100%."
+    },
+    {
+      "q": "How does the system notice handwriting on a printed customs form?",
+      "a": "If a word in a field is at least 30% taller than expected for the document's typeface, it is treated as probable handwriting and the field goes to review."
+    },
+    {
+      "q": "What image problems were simulated in the scanned versions?",
+      "a": "Rotation, blur, low resolution, noise, JPEG compression and handwritten fields drawn with a handwriting font. Every document exists in a clean and a scanned version."
+    },
+    {
+      "q": "What happens when a row in a packing list table cannot be read?",
+      "a": "It becomes an empty row with confidence 0 instead of being skipped. Skipping it used to shift every following row out of line with the invoice."
+    },
+    {
+      "q": "What is Tesseract and why was it used for customs documents?",
+      "a": "Tesseract is an open-source OCR engine under the Apache-2.0 license. Version 5 runs locally with English and Spanish data, so the documents are read without a cloud service."
+    },
+    {
+      "q": "Can I run the pre-clearance audit demo on my own computer?",
+      "a": "Yes. Install the Python requirements and Tesseract 5 with English and Spanish, generate the dataset, run the processing script and build the site; the README lists the commands, and OCR takes about 4 minutes with 10 processes."
+    },
+    {
+      "q": "What does the human review screen in the demo let me do?",
+      "a": "It loads the 12 highest-risk scanned evaluation sets. You click a field to highlight it on the document, then approve, correct or escalate it, and each decision is logged with who, when, the previous value and the seconds spent."
+    },
+    {
+      "q": "Does the review demo send what I type to a server?",
+      "a": "No. Decisions are stored in your browser's localStorage and nothing leaves it; you can download the log as JSON or CSV, or clear it."
+    },
+    {
+      "q": "What does the USMCA origin module in this demo do?",
+      "a": "It loads a bill of materials, suggests HS codes to confirm, applies example rules of origin and explains the result. The certification draft is generated only after a person signs."
+    },
+    {
+      "q": "What is the difference between the transaction value and net cost methods for USMCA regional value content?",
+      "a": "Both subtract the value of non-originating materials and divide, one by the transaction value and the other by the net cost (USMCA Art. 4.5). The demo's example rules use 60% and 50%, but real thresholds depend on each product rule."
+    },
+    {
+      "q": "What does a change of tariff heading rule of origin mean?",
+      "a": "It means each non-originating material must be classified under a different four-digit heading than the finished good. In the demo, a table top from outside the region under the same heading 9403 breaks that rule."
+    },
+    {
+      "q": "Are the demo's rules of origin the official USMCA Annex 4-B text?",
+      "a": "No. They are example rules in an editable file, using the Art. 4.5 formulas and common thresholds, and they should be reviewed with a customs broker before any real use."
+    },
+    {
+      "q": "Which furniture products were tested in the USMCA module and did the engine agree with the manual calculation?",
+      "a": "Five fictitious products: a pine dining chair and a sofa qualify, a wooden table and an office desk do not, and a kitchen cupboard lacks information. The engine matched the hand calculation in all five."
+    },
+    {
+      "q": "Why can a USMCA origin result say missing information instead of yes or no?",
+      "a": "Because the engine does not guess. In the demo cupboard, the hardware from China has no HS code in the bill of materials, so it is impossible to tell whether it changes heading."
+    },
+    {
+      "q": "What happens to a material with undocumented origin in a USMCA calculation?",
+      "a": "It counts as non-originating. In the demo desk, an undocumented laminate drops the value content below the threshold; documented as Mexican, the transaction value result would rise to 96.7%."
+    },
+    {
+      "q": "What are the nine minimum data elements of a USMCA certification of origin?",
+      "a": "Certifier role, certifier, exporter, producer, importer, description and HS code of the goods, origin criterion, blanket period, and authorized signature with date, as listed in Annex 5-A. Rule R09 flags any that is missing or unreadable."
+    },
+    {
+      "q": "Why does the USMCA module refuse to create a certification without a signature?",
+      "a": "Because a person has to take responsibility for origin. The draft with the nine elements is generated only after someone signs, and both a test and a browser check confirm it."
+    },
+    {
+      "q": "How long do USMCA origin records have to be kept?",
+      "a": "USMCA Article 5.8 asks for records to be kept at least five years, so the module files each draft and its bill of materials with a five-year retention date. Confirm your own obligations with your customs broker."
+    },
+    {
+      "q": "What is a USMCA blanket period and what does rule R10 check?",
+      "a": "A blanket certification covers several shipments of identical goods over a period of up to 12 months. R10 raises an exception when the period on the certification is longer than that."
+    },
+    {
+      "q": "What are the 11 reconciliation rules R00 to R10?",
+      "a": "Invoice reference, quantities, weights, packages, HS classification, parties, currency, values, descriptions, USMCA minimum elements and USMCA blanket period."
+    },
+    {
+      "q": "What tolerances does the demo allow for weights and package counts?",
+      "a": "Weights may differ by 2% with a 5 kg minimum, and quantities and packages must match exactly. They are demo values in an editable file; the customs broker sets the real ones."
+    },
+    {
+      "q": "How does it handle company names that lose their accents in OCR?",
+      "a": "Names and ports are normalized against the client's master list and compared without accents or capitals, so a misread like Rio for Río does not raise a false consignee mismatch."
+    },
+    {
+      "q": "How does the audit check HS codes on the invoice?",
+      "a": "Rule R04 compares the invoice HS code with the USMCA certification and with the product description, and suggests a code for the customs broker to confirm. It is assisted checking, not classification."
+    },
+    {
+      "q": "Why does the origin criterion field only accept A to D?",
+      "a": "Because a USMCA origin criterion is a single letter. When the OCR reads the C as el or cl, it is corrected to C, but the field still goes to review."
+    },
+    {
+      "q": "Could a handwriting OCR or a local AI model improve the results?",
+      "a": "It is on the pending list: a handwriting OCR or a local model to raise the roughly 50% handwriting accuracy, always feeding the same human review queue."
+    },
+    {
+      "q": "What technology stack does the pre-clearance demo use?",
+      "a": "A Python pipeline plus a static site with JavaScript, without FastAPI, Next.js or Postgres, so anyone can rerun it. Review and the record file use the browser's storage."
+    },
+    {
+      "q": "What does the grid of 150 squares on the case study show?",
+      "a": "One square per scanned set: 68 planted errors caught, 1 missed, 29 sent to review for a doubtful reading or false alarm, 2 with no intervention, and 50 calibration sets that are not scored."
+    },
+    {
+      "q": "Is the case study page accessible on mobile and in dark mode?",
+      "a": "Yes. axe found 0 violations on 6 pages in light and dark mode, and at 390 px wide there is no horizontal scroll."
+    },
+    {
+      "q": "Where can I check the raw numbers behind the case study?",
+      "a": "In the repository files verificacion/pipeline.json, resultados.json and errores_sembrados.json; the page script copies its figures from them."
+    },
+    {
+      "q": "How common are errors in shipping documents?",
+      "a": "The page cites a FreightWaves estimate of about 8% of shipping documents with errors. That figure is external; this demo only measures its own synthetic dataset."
+    },
+    {
+      "q": "Who built the pre-clearance audit case study?",
+      "a": "Jeremy López of Jeiperd Solutions, in the Dominican Republic (UTC-4). You can reach him by email or WhatsApp from the page footer."
     }
   ],
   "/pre-clearance-audit/": [
     {
-      "q": "Does this pre-clearance audit replace my licensed customs broker?",
-      "a": "No. It never certifies origin, classifies goods or issues an opinion; it cross-checks the documents and sends every mismatch or doubtful field to a person before the customs broker signs."
+      "q": "Who is the pre-clearance document audit service built for?",
+      "a": "For the operations manager of a Miami freight forwarder moving cargo to the Dominican Republic and Mexico, and, with the USMCA module, for the export manager of a manufacturer that has to back up origin."
     },
     {
-      "q": "Which shipping documents does it cross-check, and in what languages?",
-      "a": "Commercial invoice, packing list, bill of lading and USMCA certification, in English or Spanish, digital or scanned. It applies 11 reconciliation rules across them, and every exception is explained in Spanish and English."
+      "q": "How do I hire the pre-clearance audit as a service for my forwarding company?",
+      "a": "The page links to the business offer built on this demo. Before any work starts, a written proposal sets the scope, timeline and price; if the page and the proposal differ, the proposal applies."
     },
     {
-      "q": "How accurate is the OCR on scanned invoices and bills of lading?",
-      "a": "On 100 synthetic evaluation sets it read 96.9% of fields correctly on scans and 99.6% on clean files, and caught 98.9% of seeded errors on scans. The documents are generated, so a pilot with real paperwork will give lower numbers."
+      "q": "In what currency are prices quoted and who processes the payment?",
+      "a": "Prices are in US dollars and are starting prices. Online payments go through Creem as merchant of record, whose purchase terms also apply."
     },
     {
-      "q": "What happens when a field is handwritten or hard to read?",
-      "a": "It goes to the human review queue, like every field below the confidence threshold or cited by an exception, to be approved, corrected or escalated, and each decision is logged. Simulated handwriting was read correctly only 50.9% of the time."
+      "q": "Can I cancel the project and get a refund?",
+      "a": "Before work starts you get back what you paid minus processor fees; once it has started, the work done up to that day is charged. Monthly plans cancel with 30 days' notice."
     },
     {
-      "q": "Does it use a language model to read the customs documents?",
-      "a": "No language model was used. Extraction is local Tesseract 5 OCR plus fuzzy label matching and validation rules, at about 1.83 seconds per page on CPU."
+      "q": "What happens to my clients' invoices and bills of lading after the work?",
+      "a": "They are used only for the agreed work, never published or kept in public repositories, and deleted 30 days after the work ends unless you ask otherwise in writing."
     },
     {
-      "q": "What does it export for my customs broker's system?",
-      "a": "A CSV of fields, a JSON file per document set and a pipe-delimited flat file for the broker's system."
+      "q": "Who owns the audit setup once it is delivered?",
+      "a": "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools and methods, and the open-source code keeps its MIT license."
+    },
+    {
+      "q": "Can I run a pilot with my own real shipping documents?",
+      "a": "That is the planned next step: real documents from a client, anonymized and only under a signed agreement. Expect lower figures than on the synthetic dataset."
+    },
+    {
+      "q": "Will I get the same 96.9% accuracy on my company's documents?",
+      "a": "Probably not. The demo documents are generated and cleaner than real paperwork, so a pilot with your files will give lower numbers, which is why every doubtful field goes to a person."
+    },
+    {
+      "q": "Who decides the tolerances for my operation, like how many kilos of difference are acceptable?",
+      "a": "They live in an editable configuration per client. The values in the demo are placeholders; the real ones are set with the customs broker."
+    },
+    {
+      "q": "What do I need to provide to get started?",
+      "a": "Accurate information and the agreed access on time, sample documents under an agreement, and your master list of parties and ports so names can be matched. Delays on these move the timeline."
+    },
+    {
+      "q": "Why does the audit need my list of shippers, consignees and ports?",
+      "a": "Because names and ports are normalized against that master list. OCR sometimes drops accents or letters, and comparing against your catalog avoids false mismatches."
+    },
+    {
+      "q": "Do I have to change my customs broker's software to use the output?",
+      "a": "Not necessarily. It produces a pipe-delimited flat file meant for the broker's system, plus CSV and JSON; whether your system imports it as is should be checked during a pilot."
+    },
+    {
+      "q": "My supplier sends invoices in English and the consignee documents come in Spanish. Is that a problem?",
+      "a": "No. Each document's language is detected from its labels, and the test sets mixed English and Spanish documents at random within the same shipment."
+    },
+    {
+      "q": "Do my scans need to be perfectly straight and sharp?",
+      "a": "No. Pages are deskewed before reading, but crooked, blurry or low-resolution scans lower the confidence of their fields, and those fields go to review instead of being accepted."
+    },
+    {
+      "q": "What does my team see when reviewing a shipment?",
+      "a": "A queue ordered by risk, the document with the doubtful field highlighted, the exceptions explained in Spanish and English, and three buttons: approve, correct or escalate."
+    },
+    {
+      "q": "What is the difference between an exception and a low-confidence field?",
+      "a": "An exception is a mismatch between documents found by a reconciliation rule; a low-confidence field is one the OCR is unsure it read correctly. Both go to the review queue."
+    },
+    {
+      "q": "Are exceptions ranked by severity?",
+      "a": "Yes, each exception is marked high or medium. For example, a quantity or consignee mismatch is high, while a packing list that cites another invoice number is medium."
+    },
+    {
+      "q": "Is every reviewer decision recorded for an audit trail?",
+      "a": "Yes: who decided, when, the previous value and the seconds spent. The demo keeps it in the browser; production needs a tamper-proof log on a server."
+    },
+    {
+      "q": "Can several people on my team review with their own accounts?",
+      "a": "Not in the demo, which just asks for the reviewer's name. Named accounts are part of what a production version needs, along with a server and an encrypted database per client."
+    },
+    {
+      "q": "How can I tell whether the audit actually saves my team time?",
+      "a": "The review screen tracks decisions, average review time, corrections and escalations per session, and the pipeline reports how many shipments passed with no human touch."
+    },
+    {
+      "q": "What does escalating a field mean in the review queue?",
+      "a": "Instead of approving or correcting it, the reviewer flags it for someone with more authority, such as the customs broker. The escalation is logged like any other decision."
+    },
+    {
+      "q": "What happens if the invoice quantity does not match the packing list?",
+      "a": "Rule R01 raises a high-severity exception naming the line and both quantities, explained in Spanish and English, and both fields go to the review queue."
+    },
+    {
+      "q": "The gross weight on the bill of lading differs from the packing list by a few kilos. Will it flag that?",
+      "a": "Only beyond the tolerance. In the demo configuration that is 2% with a 5 kg minimum; above it, rule R02 raises an exception citing both weights."
+    },
+    {
+      "q": "What if the packing list references a different invoice number?",
+      "a": "Rule R00 raises a medium-severity exception saying which invoice the packing list cites and which invoice was received."
+    },
+    {
+      "q": "Will it catch a consignee name that is different on the bill of lading?",
+      "a": "Yes. Rule R05 compares exporter and consignee across documents and raises a high-severity exception when one differs from the invoice."
+    },
+    {
+      "q": "What if the invoice is in dollars but the bill of lading value is in another currency?",
+      "a": "Rule R06 raises a high-severity exception showing the currency on the invoice and the currency of the B/L value."
+    },
+    {
+      "q": "Does it check that the invoice line amounts add up to the total?",
+      "a": "Yes. Rule R07 flags a sum of line amounts that does not match the invoice total, and a B/L declared value that differs from that total."
+    },
+    {
+      "q": "What if the invoice has more lines than the packing list?",
+      "a": "Rule R08 raises a high-severity exception with the number of lines in each document, and it also flags lines whose descriptions differ."
+    },
+    {
+      "q": "Will it flag a USMCA certification that is missing the signature?",
+      "a": "Yes. Rule R09 checks the nine minimum elements and raises an exception for any that is missing or unreadable, the signature included."
+    },
+    {
+      "q": "Does it expect a USMCA certification on shipments to the Dominican Republic?",
+      "a": "No. The USMCA rules only run when a certification is present, and the US to Dominican Republic routes in the test data carry none."
+    },
+    {
+      "q": "My suppliers in the US write dates as month/day. Will it confuse them with day/month?",
+      "a": "Dates are validated for that ambiguity, and a date that fails validation lowers the field's confidence so a person checks it before it is accepted."
+    },
+    {
+      "q": "Can a furniture exporter in Mexico use the USMCA module to review a product?",
+      "a": "Yes, as a review aid: you load the bill of materials, confirm the suggested HS codes and get an explained result. The certifier and the customs broker make the decision."
+    },
+    {
+      "q": "What data does the USMCA module need from my bill of materials?",
+      "a": "A CSV with each input's HS code, country of origin and cost in US dollars. An input with no HS code or no documented origin cannot be counted as originating."
+    },
+    {
+      "q": "What happens if I switch a supplier and an input's origin changes?",
+      "a": "Change the input's origin or HS code in the module and the result, the non-originating value and the regional value content are recalculated on the spot."
+    },
+    {
+      "q": "Where is the five-year USMCA record file kept?",
+      "a": "In the demo it is saved in the browser. A production version would keep it on a server with an encrypted database per client."
+    },
+    {
+      "q": "Which time zone and languages does the service work in?",
+      "a": "Jeiperd Solutions works from the Dominican Republic (UTC-4), in Spanish and English, by email or WhatsApp."
+    },
+    {
+      "q": "Is this a ready-to-use online platform I can log into today?",
+      "a": "No. It is a working demo with a static site. A production version still needs a server, named accounts, a tamper-proof decision log and an encrypted database per client."
+    },
+    {
+      "q": "Are my clients' documents sent to a third-party AI service?",
+      "a": "No. The OCR runs locally with Tesseract and no language model is involved, so documents do not leave the machine that processes them."
+    },
+    {
+      "q": "Can the audit replace my documentation clerk?",
+      "a": "No. It decides what needs a human look; on the scanned test data only 2% of shipments passed with no intervention, so a person still reviews most sets."
+    },
+    {
+      "q": "Does it read air waybills or other trade documents?",
+      "a": "Only four document types were built and measured: commercial invoice, packing list, ocean bill of lading and USMCA certification. Anything else would need new extraction schemas and testing."
+    },
+    {
+      "q": "Does it work for routes other than Miami to the Dominican Republic and Mexico?",
+      "a": "It was built and tested on those routes. The checks compare documents with each other, but other routes have not been measured."
+    },
+    {
+      "q": "Will this ensure my shipment clears customs without problems?",
+      "a": "No. It catches mismatches before the broker signs, but it makes no promise about clearance, and nothing on the site is legal or tax advice."
+    },
+    {
+      "q": "What is the liability limit if something goes wrong?",
+      "a": "To the extent the law allows, total liability is limited to what you paid for the service in the 3 months before the claim, and it excludes indirect damages such as lost sales."
+    },
+    {
+      "q": "Which country's law governs the service terms?",
+      "a": "The terms are governed by the laws of the Dominican Republic, and work already agreed keeps the terms in force when it was signed."
+    },
+    {
+      "q": "Does this website track me with cookies?",
+      "a": "No. The site uses no cookies; visits are counted in aggregate with Vercel Web Analytics, and the demo tools run in your browser without sending what you type."
+    },
+    {
+      "q": "Can I try the review screen before contacting anyone?",
+      "a": "Yes. The review demo opens with 12 high-risk scanned shipments and you can approve, correct or escalate fields right away, without signing up."
+    },
+    {
+      "q": "Why should a person approve the documents before the customs broker signs?",
+      "a": "Because the broker signs and answers for the filing. The system only points out mismatches and doubtful readings, and a person decides each one before the paperwork reaches the broker."
+    },
+    {
+      "q": "Can I download the review log for my own records?",
+      "a": "Yes. The review screen exports the log as JSON or CSV and the approved data as a TXT file for the broker."
+    },
+    {
+      "q": "Will my team have to check every single field on every document?",
+      "a": "No. Only fields below the confidence threshold or cited by an exception go to the queue; the rest are accepted automatically, which is where the 0.4% silent errors on scans came from."
+    },
+    {
+      "q": "Does the OCR need a GPU or special hardware?",
+      "a": "No. It runs on a regular CPU with local Tesseract, at roughly 1.8 seconds per page."
     }
   ],
   "/es/": [
@@ -75,32 +427,384 @@
     {
       "q": "¿Qué exporta para el sistema de mi agente aduanal?",
       "a": "Un CSV de campos, un JSON por juego de documentos y un archivo plano delimitado por «|» para el sistema del agente."
+    },
+    {
+      "q": "¿Qué es una auditoría de documentos pre-despacho para un forwarder?",
+      "a": "Es comprobar que factura comercial, lista de empaque, conocimiento de embarque y certificación de origen cuadran entre sí antes de que el agente aduanal presente el pedimento. Esta demo automatiza ese cruce y manda cada duda a una persona."
+    },
+    {
+      "q": "¿El código de esta demo de OCR para documentos aduanales es de código abierto?",
+      "a": "Sí. El repositorio está en GitHub con licencia MIT e incluye el generador de datos, el pipeline de OCR, las reglas de conciliación y el sitio."
+    },
+    {
+      "q": "¿Los embarques de la demo son documentos reales de clientes?",
+      "a": "No. Son 150 juegos ficticios (570 documentos) de empresas inventadas marcadas «(demo)»; no se usaron documentos reales de terceros."
+    },
+    {
+      "q": "¿Por qué probar el OCR aduanal con documentos sintéticos y no con papeles reales?",
+      "a": "Porque se conoce de antemano el valor real de cada campo y cada error sembrado, así que la precisión se mide con exactitud. Las imágenes se regeneran idénticas con una semilla fija y cualquiera puede repetir las cifras."
+    },
+    {
+      "q": "¿Qué tipos de errores se sembraron en los documentos de prueba?",
+      "a": "128 errores de 10 tipos: cantidades, pesos, bultos, fracción HS incoherente, consignatario distinto, moneda distinta, total que no suma, descripción distinta, falta de firma T-MEC y periodo general de más de 12 meses."
+    },
+    {
+      "q": "¿Qué error sembrado se le escapó a la auditoría en los escaneados?",
+      "a": "Uno de los siete de «bultos distintos», así que detectó 89 de 90 errores sembrados en escaneados. En los archivos limpios detectó los 90."
+    },
+    {
+      "q": "¿Qué es un error silencioso en el OCR de documentos y cuántos tuvo la demo?",
+      "a": "Un campo mal leído que se acepta sin revisión. Hubo 2 en limpios (0,04 %) y 21 en escaneados (0,4 %); son los peligrosos, porque solo se atrapan si una regla de conciliación los cita."
+    },
+    {
+      "q": "¿Cuántas falsas alarmas levanta la auditoría con documentos escaneados?",
+      "a": "20 de los 31 juegos escaneados sin error sembrado levantaron al menos una excepción, casi siempre por un peso o unos bultos mal leídos; 80 de esas 91 iban marcadas como lectura dudosa. En limpios no hubo ninguna."
+    },
+    {
+      "q": "¿Cómo se eligió el umbral de confianza del OCR?",
+      "a": "Es 0,61, el valor más bajo que dejó en 0,5 % o menos los errores entre los campos aceptados solos, fijado solo con los juegos de calibración S001 a S050."
+    },
+    {
+      "q": "¿Por qué se separan los juegos de calibración de los de evaluación?",
+      "a": "Elegir el umbral con los mismos datos con que se mide inflaría los resultados. Por eso S001 a S050 solo fijan el umbral y todas las cifras publicadas salen de S051 a S150."
+    },
+    {
+      "q": "¿Cómo se calcula la confianza de cada campo extraído?",
+      "a": "Cada campo toma la confianza más baja de sus palabras, y baja más si falla una validación, como el formato de un número, una fecha o la aritmética."
+    },
+    {
+      "q": "¿La extracción depende de plantillas fijas o de coordenadas de campos?",
+      "a": "No. Cada campo se busca por coincidencia difusa de su etiqueta, sin coordenadas fijas, y el dataset usa dos plantillas de etiquetas por tipo de documento para probarlo."
+    },
+    {
+      "q": "¿Cómo detecta el tipo de documento y el idioma de cada página?",
+      "a": "Por las etiquetas que lee: las palabras de la página indican si es factura, lista de empaque, conocimiento de embarque o certificación T-MEC, y si está en inglés o en español."
+    },
+    {
+      "q": "¿Qué campos lee peor el OCR en los documentos escaneados?",
+      "a": "La firma de la certificación T-MEC (68,8 %), el peso bruto total de la lista de empaque (79 %), el peso bruto del B/L (80 %) y sus bultos (83 %). Casi todos los demás campos quedaron en o cerca del 100 %."
+    },
+    {
+      "q": "¿Cómo nota el sistema la letra a mano en un formulario aduanal impreso?",
+      "a": "Si una palabra de un campo es al menos un 30 % más alta que la letra del documento, se trata como probable manuscrito y el campo va a revisión."
+    },
+    {
+      "q": "¿Qué defectos de imagen se simularon en las versiones escaneadas?",
+      "a": "Rotación, desenfoque, baja resolución, ruido, compresión JPEG y campos a mano con una fuente manuscrita. Cada documento existe en versión limpia y escaneada."
+    },
+    {
+      "q": "¿Qué pasa cuando no se puede leer una fila de la tabla de la lista de empaque?",
+      "a": "Se convierte en una fila vacía con confianza 0 en lugar de saltarse. Saltarla desalineaba todas las filas siguientes respecto a la factura."
+    },
+    {
+      "q": "¿Qué es Tesseract y por qué se usó para documentos aduanales?",
+      "a": "Tesseract es un motor de OCR de código abierto con licencia Apache-2.0. La versión 5 corre en local con datos de inglés y español, así que los documentos se leen sin un servicio en la nube."
+    },
+    {
+      "q": "¿Puedo ejecutar la demo de auditoría pre-despacho en mi computadora?",
+      "a": "Sí. Instale los requisitos de Python y Tesseract 5 con inglés y español, genere el dataset, ejecute el script de procesamiento y construya el sitio; el README trae los comandos y el OCR tarda unos 4 minutos con 10 procesos."
+    },
+    {
+      "q": "¿Qué permite hacer la pantalla de revisión humana de la demo?",
+      "a": "Carga los 12 juegos escaneados de evaluación con más riesgo. Pulsa un campo para resaltarlo en el documento y lo aprueba, corrige o escala; cada decisión queda registrada con quién, cuándo, valor anterior y segundos."
+    },
+    {
+      "q": "¿La demo de revisión envía lo que escribo a un servidor?",
+      "a": "No. Las decisiones se guardan en el localStorage de su navegador y nada sale de él; puede descargar el registro en JSON o CSV, o borrarlo."
+    },
+    {
+      "q": "¿Qué hace el módulo de origen T-MEC de esta demo?",
+      "a": "Carga una lista de materiales, sugiere fracciones HS para confirmar, aplica reglas de origen de ejemplo y explica el resultado. El borrador de certificación solo se genera después de que firma una persona."
+    },
+    {
+      "q": "¿Qué diferencia hay entre el método de valor de transacción y el de costo neto para el VCR del T-MEC?",
+      "a": "Los dos restan el valor de materiales no originarios y dividen, uno entre el valor de transacción y otro entre el costo neto (art. 4.5 del T-MEC). Las reglas de ejemplo usan 60 % y 50 %, pero el umbral real depende de la regla de cada producto."
+    },
+    {
+      "q": "¿Qué significa una regla de origen por cambio de partida arancelaria?",
+      "a": "Que cada material no originario debe clasificarse en una partida de cuatro dígitos distinta a la del bien terminado. En la demo, un tablero de fuera de la región en la misma partida 9403 rompe esa regla."
+    },
+    {
+      "q": "¿Las reglas de origen de la demo son el texto oficial del Anexo 4-B del T-MEC?",
+      "a": "No. Son reglas de ejemplo en un archivo editable, con las fórmulas del art. 4.5 y umbrales habituales, y hay que revisarlas con un agente aduanal antes de cualquier uso real."
+    },
+    {
+      "q": "¿Qué muebles se probaron en el módulo T-MEC y coincidió el motor con el cálculo a mano?",
+      "a": "Cinco productos ficticios: la silla de pino y el sofá califican, la mesa de madera y el escritorio no, y a la alacena le falta información. El motor coincidió con el cálculo a mano en los cinco."
+    },
+    {
+      "q": "¿Por qué un resultado de origen T-MEC puede decir «falta información» en vez de sí o no?",
+      "a": "Porque el motor no adivina. En la alacena de la demo, los herrajes de China no tienen fracción HS en la lista de materiales, así que no se puede saber si cambian de partida."
+    },
+    {
+      "q": "¿Qué pasa con un insumo sin origen documentado en un cálculo T-MEC?",
+      "a": "Cuenta como no originario. En el escritorio de la demo, un laminado sin origen documentado deja el contenido regional bajo el umbral; si se documenta como mexicano, el VCR por valor de transacción subiría al 96,7 %."
+    },
+    {
+      "q": "¿Cuáles son los nueve elementos mínimos de la certificación de origen T-MEC?",
+      "a": "Rol de quien certifica, nombre de quien certifica, exportador, productor, importador, descripción y fracción HS de los bienes, criterio de origen, periodo general y firma autorizada con fecha, según el Anexo 5-A. La regla R09 marca cualquiera ausente o ilegible."
+    },
+    {
+      "q": "¿Por qué el módulo T-MEC no genera la certificación sin una firma?",
+      "a": "Porque una persona tiene que hacerse responsable del origen. El borrador con los nueve elementos solo se genera tras la firma, y lo comprueban una prueba automática y una prueba en el navegador."
+    },
+    {
+      "q": "¿Cuánto tiempo hay que conservar los registros de origen del T-MEC?",
+      "a": "El art. 5.8 del T-MEC pide conservarlos al menos cinco años, así que el módulo guarda cada borrador y su lista de materiales con fecha de conservación a cinco años. Confirme sus obligaciones con su agente aduanal."
+    },
+    {
+      "q": "¿Qué es el periodo general (blanket) del T-MEC y qué revisa la regla R10?",
+      "a": "Una certificación general cubre varios embarques de bienes idénticos durante un periodo de hasta 12 meses. R10 levanta una excepción si el periodo de la certificación es más largo."
+    },
+    {
+      "q": "¿Cuáles son las 11 reglas de conciliación R00 a R10?",
+      "a": "Referencia de factura, cantidades, pesos, bultos, clasificación HS, partes, moneda, valores, descripciones, elementos mínimos T-MEC y periodo general T-MEC."
+    },
+    {
+      "q": "¿Qué tolerancias permite la demo para pesos y bultos?",
+      "a": "Los pesos pueden diferir un 2 % con un mínimo de 5 kg, y cantidades y bultos deben coincidir exactamente. Son valores de demostración en un archivo editable; los reales los fija el agente aduanal."
+    },
+    {
+      "q": "¿Cómo maneja los nombres de empresa que pierden los acentos en el OCR?",
+      "a": "Los nombres y puertos se normalizan contra el maestro del cliente y se comparan sin acentos ni mayúsculas, así que una lectura como «Rio» por «Río» no levanta una falsa discrepancia de consignatario."
+    },
+    {
+      "q": "¿Cómo revisa la auditoría las fracciones HS de la factura?",
+      "a": "La regla R04 compara la fracción de la factura con la de la certificación T-MEC y con la descripción del producto, y sugiere una fracción que confirma el agente aduanal. Es una revisión asistida, no una clasificación."
+    },
+    {
+      "q": "¿Por qué el campo de criterio de origen solo acepta de la A a la D?",
+      "a": "Porque el criterio de origen del T-MEC es una sola letra. Cuando el OCR lee la C como «el» o «cl», se corrige a C, pero el campo va igualmente a revisión."
+    },
+    {
+      "q": "¿Un OCR de escritura a mano o un modelo local de IA podría mejorar los resultados?",
+      "a": "Está en pendientes: un OCR de escritura a mano o un modelo local para subir el acierto de unos 50 % en letra a mano, siempre con la misma cola de revisión humana."
+    },
+    {
+      "q": "¿Con qué tecnología está hecha la demo de pre-despacho?",
+      "a": "Un pipeline en Python más un sitio estático con JavaScript, sin FastAPI, Next.js ni Postgres, para que cualquiera lo pueda volver a correr. La revisión y el expediente usan el almacenamiento del navegador."
+    },
+    {
+      "q": "¿Qué muestra la cuadrícula de 150 cuadros del caso de estudio?",
+      "a": "Un cuadro por juego escaneado: 68 errores sembrados detectados, 1 no detectado, 29 a revisión por lectura dudosa o falsa alarma, 2 sin intervención y 50 juegos de calibración que no se puntúan."
+    },
+    {
+      "q": "¿La página del caso es accesible en móvil y en modo oscuro?",
+      "a": "Sí. axe encontró 0 violaciones en 6 páginas en modo claro y oscuro, y a 390 px de ancho no hay scroll horizontal."
+    },
+    {
+      "q": "¿Dónde puedo comprobar las cifras en bruto del caso de estudio?",
+      "a": "En los archivos del repositorio verificacion/pipeline.json, resultados.json y errores_sembrados.json; el script de la página copia de ahí sus cifras."
+    },
+    {
+      "q": "¿Qué tan frecuentes son los errores en los documentos de embarque?",
+      "a": "La página cita una estimación de FreightWaves de cerca del 8 % de documentos de embarque con errores. Es una cifra externa; esta demo solo mide su propio dataset sintético."
+    },
+    {
+      "q": "¿Quién hizo el caso de estudio de auditoría pre-despacho?",
+      "a": "Jeremy López, de Jeiperd Solutions, en República Dominicana (UTC-4). Se le puede escribir por correo o WhatsApp desde el pie de la página."
     }
   ],
   "/es/auditoria-predespacho/": [
     {
-      "q": "¿La auditoría pre-despacho reemplaza a mi agente aduanal licenciado?",
-      "a": "No. Nunca certifica origen, ni clasifica, ni da dictamen: cruza los documentos y manda cada discrepancia o dato dudoso a una persona antes de que firme el agente aduanal."
+      "q": "¿Para quién está pensado el servicio de auditoría de documentos pre-despacho?",
+      "a": "Para el gerente de operaciones de un forwarder de Miami que mueve carga a República Dominicana y México y, con el módulo T-MEC, para la gerente de exportaciones de una fábrica que tiene que sustentar el origen."
     },
     {
-      "q": "¿Qué documentos de embarque cruza y en qué idiomas?",
-      "a": "Factura, lista de empaque, conocimiento de embarque y certificación T-MEC, en español o inglés, digitales o escaneados. Aplica 11 reglas de conciliación entre ellos y cada excepción se explica en español e inglés."
+      "q": "¿Cómo contrato la auditoría pre-despacho como servicio para mi agencia de carga?",
+      "a": "La página enlaza a la oferta de negocio basada en esta demo. Antes de empezar se acuerda una propuesta escrita con alcance, plazo y precio; si la página y la propuesta no coinciden, vale la propuesta."
     },
     {
-      "q": "¿Qué tan preciso es el OCR con facturas y conocimientos de embarque escaneados?",
-      "a": "En 100 juegos sintéticos de evaluación leyó bien el 96,9 % de los campos escaneados y el 99,6 % de los limpios, y detectó el 98,9 % de los errores sembrados en escaneados. Los documentos son generados, así que un piloto con documentos reales dará cifras más bajas."
+      "q": "¿En qué moneda se cotiza y quién procesa el pago?",
+      "a": "Los precios están en dólares estadounidenses y son de partida. Los pagos en línea los procesa Creem como comerciante registrado, y también se aplican sus condiciones de compra."
     },
     {
-      "q": "¿Qué pasa si un campo viene escrito a mano o no se lee bien?",
-      "a": "Va a la cola de revisión humana, como todo campo bajo el umbral de confianza o citado por una excepción, para aprobarlo, corregirlo o escalarlo, y cada decisión queda registrada. La letra a mano simulada solo se leyó bien en el 50,9 % de los casos."
+      "q": "¿Puedo cancelar el proyecto y recuperar lo pagado?",
+      "a": "Si cancela antes de empezar, se devuelve lo pagado menos las comisiones del procesador; una vez empezado, se cobra el trabajo hecho hasta ese día. Los planes mensuales se cancelan con 30 días de aviso."
     },
     {
-      "q": "¿Usa un modelo de lenguaje para leer los documentos aduanales?",
-      "a": "No se usó ningún modelo de lenguaje. La extracción es OCR Tesseract 5 local más búsqueda difusa de etiquetas y reglas de validación, a unos 1,83 s por página en CPU."
+      "q": "¿Qué pasa con las facturas y conocimientos de embarque de mis clientes al terminar?",
+      "a": "Se usan solo para el trabajo acordado, no se publican ni se guardan en repositorios públicos, y se borran a los 30 días de terminar salvo que pida otra cosa por escrito."
     },
     {
-      "q": "¿Qué exporta para el sistema de mi agente aduanal?",
-      "a": "Un CSV de campos, un JSON por juego de documentos y un archivo plano delimitado por «|» para el sistema del agente."
+      "q": "¿De quién es la configuración de la auditoría una vez entregada?",
+      "a": "Al pagar por completo, los entregables hechos para usted pasan a ser suyos. Jeiperd Solutions conserva sus herramientas y métodos, y el código abierto mantiene su licencia MIT."
+    },
+    {
+      "q": "¿Puedo hacer un piloto con mis propios documentos de embarque reales?",
+      "a": "Es el siguiente paso previsto: documentos reales de un cliente, anonimizados y solo con un acuerdo firmado. Hay que esperar cifras más bajas que con el dataset sintético."
+    },
+    {
+      "q": "¿Voy a obtener el mismo 96,9 % de precisión con los documentos de mi empresa?",
+      "a": "Probablemente no. Los documentos de la demo son generados y más limpios que los reales, así que un piloto con sus archivos dará cifras más bajas; por eso cada campo dudoso va a una persona."
+    },
+    {
+      "q": "¿Quién decide las tolerancias de mi operación, por ejemplo cuántos kilos de diferencia se aceptan?",
+      "a": "Están en una configuración editable por cliente. Los valores de la demo son de muestra; los reales se fijan con el agente aduanal."
+    },
+    {
+      "q": "¿Qué tengo que entregar para empezar?",
+      "a": "Información correcta y los accesos acordados a tiempo, documentos de muestra con un acuerdo firmado y su maestro de partes y puertos para poder cruzar los nombres. Los retrasos en esos puntos mueven los plazos."
+    },
+    {
+      "q": "¿Por qué la auditoría necesita mi lista de embarcadores, consignatarios y puertos?",
+      "a": "Porque los nombres y puertos se normalizan contra ese maestro. El OCR a veces pierde acentos o letras, y comparar con su catálogo evita falsas discrepancias."
+    },
+    {
+      "q": "¿Tengo que cambiar el sistema de mi agente aduanal para usar lo que exporta?",
+      "a": "No necesariamente. Genera un archivo plano delimitado por «|» pensado para el sistema del agente, más CSV y JSON; si su sistema lo importa tal cual hay que comprobarlo en un piloto."
+    },
+    {
+      "q": "Mi proveedor manda la factura en inglés y los documentos del consignatario vienen en español. ¿Es un problema?",
+      "a": "No. El idioma de cada documento se detecta por sus etiquetas, y los juegos de prueba mezclaban al azar documentos en inglés y en español dentro del mismo embarque."
+    },
+    {
+      "q": "¿Mis escaneos tienen que estar perfectamente derechos y nítidos?",
+      "a": "No. Las páginas se enderezan antes de leerlas, pero un escaneo torcido, borroso o de baja resolución baja la confianza de sus campos, y esos campos van a revisión en lugar de aceptarse."
+    },
+    {
+      "q": "¿Qué ve mi equipo al revisar un embarque?",
+      "a": "Una cola ordenada por riesgo, el documento con el campo dudoso resaltado, las excepciones explicadas en español e inglés y tres botones: aprobar, corregir o escalar."
+    },
+    {
+      "q": "¿Qué diferencia hay entre una excepción y un campo de baja confianza?",
+      "a": "Una excepción es una discrepancia entre documentos que detecta una regla de conciliación; un campo de baja confianza es uno que el OCR no está seguro de haber leído bien. Los dos van a la cola de revisión."
+    },
+    {
+      "q": "¿Las excepciones tienen niveles de gravedad?",
+      "a": "Sí, cada excepción va marcada como alta o media. Por ejemplo, una cantidad o un consignatario distintos son de gravedad alta, y una lista de empaque que cita otra factura es media."
+    },
+    {
+      "q": "¿Queda registrada cada decisión del revisor para tener trazabilidad?",
+      "a": "Sí: quién decidió, cuándo, el valor anterior y los segundos que tardó. La demo lo guarda en el navegador; en producción hace falta un registro inalterable en un servidor."
+    },
+    {
+      "q": "¿Pueden revisar varias personas de mi equipo con su propia cuenta?",
+      "a": "En la demo no: solo pide el nombre de quien revisa. Las cuentas nominales son parte de lo que necesita una versión de producción, junto con un servidor y una base de datos cifrada por cliente."
+    },
+    {
+      "q": "¿Cómo sé si la auditoría de verdad le ahorra tiempo a mi equipo?",
+      "a": "La pantalla de revisión mide decisiones, tiempo medio de revisión, correcciones y escalados por sesión, y el pipeline informa cuántos embarques pasaron sin que nadie los tocara."
+    },
+    {
+      "q": "¿Qué significa escalar un campo en la cola de revisión?",
+      "a": "En vez de aprobarlo o corregirlo, quien revisa lo marca para alguien con más autoridad, como el agente aduanal. El escalado queda registrado como cualquier otra decisión."
+    },
+    {
+      "q": "¿Qué pasa si la cantidad de la factura no cuadra con la lista de empaque?",
+      "a": "La regla R01 levanta una excepción de gravedad alta con la línea y las dos cantidades, explicada en español e inglés, y los dos campos van a la cola de revisión."
+    },
+    {
+      "q": "El peso bruto del conocimiento de embarque difiere unos kilos de la lista de empaque. ¿Lo marca?",
+      "a": "Solo si supera la tolerancia. En la configuración de la demo es un 2 % con un mínimo de 5 kg; por encima, la regla R02 levanta una excepción con los dos pesos."
+    },
+    {
+      "q": "¿Qué pasa si la lista de empaque cita otro número de factura?",
+      "a": "La regla R00 levanta una excepción de gravedad media que dice qué factura cita la lista de empaque y cuál es la factura recibida."
+    },
+    {
+      "q": "¿Detecta un consignatario con otro nombre en el conocimiento de embarque?",
+      "a": "Sí. La regla R05 compara exportador y consignatario entre documentos y levanta una excepción de gravedad alta cuando uno difiere de la factura."
+    },
+    {
+      "q": "¿Y si la factura está en dólares pero el valor del conocimiento de embarque viene en otra moneda?",
+      "a": "La regla R06 levanta una excepción de gravedad alta que muestra la moneda de la factura y la del valor del B/L."
+    },
+    {
+      "q": "¿Revisa que los importes de las líneas de la factura sumen el total?",
+      "a": "Sí. La regla R07 marca cuando la suma de importes no coincide con el total de la factura y cuando el valor declarado en el B/L difiere de ese total."
+    },
+    {
+      "q": "¿Qué pasa si la factura tiene más líneas que la lista de empaque?",
+      "a": "La regla R08 levanta una excepción de gravedad alta con el número de líneas de cada documento, y también marca las líneas cuya descripción no coincide."
+    },
+    {
+      "q": "¿Marca una certificación T-MEC a la que le falta la firma?",
+      "a": "Sí. La regla R09 revisa los nueve elementos mínimos y levanta una excepción por cualquiera que falte o no se lea, firma incluida."
+    },
+    {
+      "q": "¿Exige certificación T-MEC en los embarques a República Dominicana?",
+      "a": "No. Las reglas T-MEC solo se aplican cuando hay una certificación, y las rutas de EE. UU. a República Dominicana de los datos de prueba no la llevan."
+    },
+    {
+      "q": "Mis proveedores de EE. UU. escriben las fechas mes/día. ¿Las confunde con día/mes?",
+      "a": "Las fechas se validan contra esa ambigüedad, y una fecha que no pasa la validación baja la confianza del campo para que una persona la revise antes de aceptarla."
+    },
+    {
+      "q": "¿Una fábrica de muebles en México puede usar el módulo T-MEC para revisar un producto?",
+      "a": "Sí, como apoyo de revisión: carga la lista de materiales, confirma las fracciones sugeridas y obtiene un resultado explicado. La decisión la toman quien firma la certificación y el agente aduanal."
+    },
+    {
+      "q": "¿Qué datos necesita el módulo T-MEC de mi lista de materiales?",
+      "a": "Un CSV con la fracción HS, el país de origen y el costo en dólares de cada insumo. Un insumo sin fracción o sin origen documentado no puede contar como originario."
+    },
+    {
+      "q": "¿Qué pasa si cambio de proveedor y cambia el origen de un insumo?",
+      "a": "Cambie el origen o la fracción del insumo en el módulo y el resultado, el valor de materiales no originarios y el VCR se recalculan al momento."
+    },
+    {
+      "q": "¿Dónde se guarda el expediente T-MEC de cinco años?",
+      "a": "En la demo se guarda en el navegador. Una versión de producción lo guardaría en un servidor con una base de datos cifrada por cliente."
+    },
+    {
+      "q": "¿En qué zona horaria e idiomas se trabaja?",
+      "a": "Jeiperd Solutions trabaja desde República Dominicana (UTC-4), en español e inglés, por correo o WhatsApp."
+    },
+    {
+      "q": "¿Es una plataforma en línea lista para entrar y usar hoy?",
+      "a": "No. Es una demo funcional con un sitio estático. Una versión de producción todavía necesita servidor, cuentas nominales, registro de decisiones inalterable y una base de datos cifrada por cliente."
+    },
+    {
+      "q": "¿Los documentos de mis clientes se envían a un servicio de IA de terceros?",
+      "a": "No. El OCR corre en local con Tesseract y no interviene ningún modelo de lenguaje, así que los documentos no salen de la máquina que los procesa."
+    },
+    {
+      "q": "¿La auditoría puede reemplazar a mi auxiliar de documentación?",
+      "a": "No. Decide qué necesita la mirada de una persona; con los datos escaneados de prueba solo el 2 % de los embarques pasó sin intervención, así que una persona sigue revisando la mayoría."
+    },
+    {
+      "q": "¿Lee guías aéreas u otros documentos de comercio exterior?",
+      "a": "Solo se construyeron y midieron cuatro tipos: factura comercial, lista de empaque, conocimiento de embarque y certificación T-MEC. Cualquier otro necesitaría nuevos esquemas de extracción y pruebas."
+    },
+    {
+      "q": "¿Sirve para rutas distintas de Miami a República Dominicana y México?",
+      "a": "Se construyó y probó con esas rutas. Las comprobaciones comparan los documentos entre sí, pero otras rutas no se han medido."
+    },
+    {
+      "q": "¿Esto asegura que mi embarque pase la aduana sin problemas?",
+      "a": "No. Detecta discrepancias antes de que firme el agente, pero no promete el resultado del despacho, y nada del sitio es asesoría legal ni fiscal."
+    },
+    {
+      "q": "¿Cuál es el límite de responsabilidad si algo sale mal?",
+      "a": "En la medida que lo permita la ley, la responsabilidad total se limita a lo que pagó por el servicio en los 3 meses anteriores al reclamo y no cubre daños indirectos como ventas perdidas."
+    },
+    {
+      "q": "¿Qué ley rige los términos del servicio?",
+      "a": "Los términos se rigen por las leyes de la República Dominicana, y los trabajos ya acordados siguen con los términos vigentes al firmar."
+    },
+    {
+      "q": "¿Este sitio me rastrea con cookies?",
+      "a": "No. El sitio no usa cookies; las visitas se cuentan de forma agregada con Vercel Web Analytics, y las herramientas de la demo funcionan en su navegador sin enviar lo que escribe."
+    },
+    {
+      "q": "¿Puedo probar la pantalla de revisión antes de contactar a nadie?",
+      "a": "Sí. La demo de revisión abre con 12 embarques escaneados de alto riesgo y puede aprobar, corregir o escalar campos al momento, sin registrarse."
+    },
+    {
+      "q": "¿Por qué una persona debe aprobar los documentos antes de que firme el agente aduanal?",
+      "a": "Porque el agente firma y responde por el despacho. El sistema solo señala discrepancias y lecturas dudosas, y una persona decide cada una antes de que los papeles lleguen al agente."
+    },
+    {
+      "q": "¿Puedo descargar el registro de revisión para mis archivos?",
+      "a": "Sí. La pantalla de revisión exporta el registro en JSON o CSV y los datos aprobados en un TXT para el agente."
+    },
+    {
+      "q": "¿Mi equipo tendrá que revisar cada campo de cada documento?",
+      "a": "No. Solo van a la cola los campos bajo el umbral de confianza o citados por una excepción; el resto se acepta solo, y ahí es donde aparecieron los errores silenciosos del 0,4 % en escaneados."
+    },
+    {
+      "q": "¿El OCR necesita una GPU o equipo especial?",
+      "a": "No. Corre en una CPU normal con Tesseract local, a unos 1,8 segundos por página."
     }
   ]
 }
